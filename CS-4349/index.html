@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 4349 Exam 3 (Final) Study Guide</title>
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#ffffff; --ink:#1f2328; --muted:#5b6370; --line:#e3e0d8;
+  --accent:#0f6e6e; --accent-soft:#e3f1f0;
+  --new:#c2410c; --new-soft:#fff1e8;
+  --e1:#3d5a99; --e1-soft:#e9eef9;
+  --e2:#7a3e9d; --e2-soft:#f3eaf8;
+  --fps:#2f7d32; --fps-soft:#e8f4e8;
+  --warn:#b42318; --warn-soft:#fdeceb;
+  --ok:#1a7f37; --ok-soft:#e6f4ea;
+  --code:#f4f2ec;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif;line-height:1.25;margin:1.4em 0 .5em}
+h1{font-size:2rem;margin-top:0}
+h2{font-size:1.65rem}
+h3{font-size:1.25rem;border-top:1px solid var(--line);padding-top:1.1em;margin-top:1.8em}
+h4{font-size:1.05rem;margin:1.2em 0 .4em}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+code{background:var(--code);padding:.05em .35em;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:.8em 1em;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:#f3f1ea;border-right:1px solid var(--line);padding:1.1rem .9rem 2rem}
+nav.side .title{font-family:Charter,Georgia,serif;font-weight:700;font-size:1.05rem;margin-bottom:.2rem}
+nav.side .sub{color:var(--muted);font-size:.8rem;margin-bottom:.8rem}
+nav.side ol{list-style:none;margin:0;padding:0}
+nav.side li a{display:flex;gap:.45rem;align-items:flex-start;padding:.38rem .5rem;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.88rem;line-height:1.3}
+nav.side li a:hover{background:#e7e4da}
+nav.side li a .n{flex:0 0 1.6rem;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.side li a .lbl{flex:1}
+nav.side li a .w{font-size:.72rem;color:var(--accent);font-weight:600;white-space:nowrap}
+nav.side li a.done .n::before{content:"✓ ";color:var(--ok)}
+nav.side .score{margin-top:1rem;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:.82rem}
+nav.side button{font:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:.25rem .5rem;cursor:pointer;margin-top:.4rem}
+main{padding:2rem clamp(1rem,4vw,3.5rem) 6rem;max-width:960px}
+section.block{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.6rem clamp(1rem,3vw,2.2rem) 1.8rem;margin:0 0 2.2rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin-bottom:.4rem}
+.bhead h2{margin:0;flex:1 1 100%}
+.bnum{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;border:1px solid transparent;white-space:nowrap;vertical-align:middle}
+.pill.w{background:var(--accent-soft);color:var(--accent);border-color:#bfe0dd}
+.pill.new{background:var(--new-soft);color:var(--new);border-color:#f6c9ad}
+.pill.e1{background:var(--e1-soft);color:var(--e1);border-color:#c9d4ee}
+.pill.e2{background:var(--e2-soft);color:var(--e2);border-color:#dfc9ec}
+.pill.fps{background:var(--fps-soft);color:var(--fps);border-color:#c3e1c4}
+.pill.hw5{background:#fff8db;color:#8a6100;border-color:#efdc95}
+.stars{color:#c48a00;font-size:.9rem;letter-spacing:.05em}
+.builds{font-size:.88rem;color:var(--muted);margin:.4rem 0 1rem}
+.box{border-radius:10px;padding:.8rem 1rem;margin:1rem 0;border:1px solid var(--line);background:#fafaf8}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bt{font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.box.intu{background:#eef6fb;border-color:#cfe3ef}.box.intu .bt{color:#245d82}
+.box.def{background:#f7f5ff;border-color:#dcd6f5}.box.def .bt{color:#4b3f99}
+.box.trap{background:var(--warn-soft);border-color:#f3c5c1}.box.trap .bt{color:var(--warn)}
+.box.exam{background:#fff8e6;border-color:#f0dca8}.box.exam .bt{color:#8a5a00}
+.box.tmpl{background:var(--ok-soft);border-color:#bfe0c8}.box.tmpl .bt{color:var(--ok)}
+.box.note{background:#f4f4f2}.box.note .bt{color:var(--muted)}
+.box.fix{background:#fff4f0;border-color:#f6cbb8}.box.fix .bt{color:var(--new)}
+table.t{border-collapse:collapse;margin:.8rem 0;font-size:.9rem;width:auto;max-width:100%}
+table.t th,table.t td{border:1px solid var(--line);padding:.32rem .6rem;text-align:left;vertical-align:top}
+table.t th{background:#f3f1ea;font-weight:600}
+table.t.c td,table.t.c th{text-align:center}
+.tw{overflow-x:auto}
+td.hl{background:#fff3c4;font-weight:700}
+td.hl2{background:#d9f0e3;font-weight:700}
+td.dim{color:#b0b0b0}
+.check,.prac{margin:1.3rem 0;border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1rem}
+.prac{border-left-color:#c48a00}
+.check > .lab,.prac > .lab{font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.prac > .lab{color:#8a5a00}
+.mcq{margin:.9rem 0 1.2rem}
+.mcq > p{margin:.2rem 0 .5rem;font-weight:500}
+.mcq ol{list-style:upper-alpha;margin:0;padding-left:1.8rem}
+.mcq li{padding:.3rem .6rem;margin:.25rem 0;border:1px solid var(--line);border-radius:7px;cursor:pointer;background:var(--paper)}
+.mcq li:hover{background:#f6f5f0}
+.mcq.done li{cursor:default}
+.mcq li.right{background:var(--ok-soft);border-color:#86c79b}
+.mcq li.wrong{background:var(--warn-soft);border-color:#e9a39d}
+.mcq .ex{display:none;margin-top:.5rem;font-size:.93rem;background:#f6f5f0;border-radius:8px;padding:.55rem .8rem}
+.mcq.done .ex{display:block}
+.mcq .retry{display:none;font-size:.78rem;margin-top:.3rem;background:none;border:none;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+.mcq.done .retry{display:inline-block}
+details.sol{margin:.6rem 0 1rem;border:1px dashed #cfcab8;border-radius:8px;padding:.45rem .8rem;background:#fdfcf8}
+details.sol > summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem}
+details.sol[open]{background:var(--paper)}
+details.sol[open] > summary{margin-bottom:.4rem}
+.q{font-weight:500}
+figure.g{margin:1rem 0;text-align:center}
+figure.g svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+figure.g figcaption{font-size:.84rem;color:var(--muted);margin-top:.35rem}
+.gl{display:inline-flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);justify-content:center}
+.gl span::before{content:"";display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:.3rem}
+.gl .lt::before{border-color:#1f2328}.gl .lb::before{border-color:#d0342c;border-top-style:dashed}
+.gl .lf::before{border-color:#2563eb;border-top-style:dashed}.gl .lc::before{border-color:#8a8f98;border-top-style:dotted}
+.math{font-family:Charter,Georgia,serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7rem 0;font-family:Charter,Georgia,serif;font-size:1.05rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.markdone{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+.legend-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.wbar{height:10px;background:var(--accent);border-radius:4px;display:inline-block;vertical-align:middle}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3rem;font-size:.85em;background:#fff}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  .two{grid-template-columns:1fr}
+}
+@media print{
+  nav.side{display:none}.layout{display:block}
+  details.sol{border:1px solid #ccc}
+  section.block{break-inside:auto;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="Blocks">
+  <div class="title">CS 4349 Final Study Guide</div>
+  <div class="sub">Exam 3 (comprehensive) · Dr. Willson · Fall 2026</div>
+  <ol>
+    <li><a href="#b0"><span class="n">0</span><span class="lbl">Start here: weights &amp; plan</span></a></li>
+    <li><a href="#b1"><span class="n">1</span><span class="lbl">Asymptotic growth</span><span class="w">~8%</span></a></li>
+    <li><a href="#b2"><span class="n">2</span><span class="lbl">Induction &amp; loop invariants</span><span class="w">~3%</span></a></li>
+    <li><a href="#b3"><span class="n">3</span><span class="lbl">Recurrences &amp; Master Theorem</span><span class="w">~10%</span></a></li>
+    <li><a href="#b4"><span class="n">4</span><span class="lbl">Divide &amp; conquer algorithms</span><span class="w">~13%</span></a></li>
+    <li><a href="#b5"><span class="n">5</span><span class="lbl">Dynamic programming</span><span class="w">~25%</span></a></li>
+    <li><a href="#b6"><span class="n">6</span><span class="lbl">Greedy algorithms</span><span class="w">~5%</span></a></li>
+    <li><a href="#b7"><span class="n">7</span><span class="lbl">Graph basics &amp; MST</span><span class="w">~7%</span></a></li>
+    <li><a href="#b8"><span class="n">8</span><span class="lbl">Shortest paths</span><span class="w">~7%</span></a></li>
+    <li><a href="#b9"><span class="n">9</span><span class="lbl">DFS &amp; its applications <b style="color:var(--new)">NEW</b></span><span class="w">~17%</span></a></li>
+    <li><a href="#b10"><span class="n">10</span><span class="lbl">DAG shortest &amp; longest paths <b style="color:var(--new)">NEW</b></span><span class="w">~5%</span></a></li>
+    <li><a href="#b11"><span class="n">11</span><span class="lbl">Mock final exam</span></a></li>
+    <li><a href="#b12"><span class="n">12</span><span class="lbl">Cheat sheets &amp; proof templates</span></a></li>
+  </ol>
+  <div class="score">
+    <div><b>Learning-check score</b></div>
+    <div id="scoreTxt">0 / 0 answered correctly</div>
+    <button type="button" id="resetQuiz">Reset all checks</button>
+  </div>
+</nav>
+<main>
+<header style="margin-bottom:1.6rem">
+  <h1>CS 4349 Exam 3 (Final) Study Guide</h1>
+  <p style="color:var(--muted);margin:.2rem 0 0">Advanced Algorithm Design &amp; Analysis · UT Dallas · Fall 2026 · Built from your project files: the professor's <i>ContentSoFar2</i> summary, HW1–HW5, the two final practice sets (<i>DC_AG_probs</i>, <i>DP_probs</i>), and the class notes for Exams 1–3.</p>
+</header>
+
+<section class="block" id="b0">
+  <div class="bhead"><span class="bnum">Block 0</span><h2>Start here: what's on the final, how much each topic is worth, how to use this guide</h2></div>
+
+  <p>The syllabus says Exam 3 is <b>comprehensive</b> and worth 30% of your grade. The professor hasn't published a topic list, so the weights below are <b>my estimates</b>, based on the evidence in your project:</p>
+  <ul>
+    <li>The two practice sets released for the final are about <b>divide &amp; conquer + asymptotic growth</b> (<i>DC_AG_probs</i>) and <b>dynamic programming</b> (<i>DP_probs</i>).</li>
+    <li>The Exam 3 lecture notes cover <b>depth-first search (DFS)</b> and its applications. None of that was on Exam 1 or Exam 2.</li>
+    <li>HW5, the only homework after Exam 2, is about <b>MST and shortest-path proofs</b>.</li>
+    <li>From past exam reviews: expect <b>multiple choice</b> ("know how the algorithms work and how to justify them") plus <b>written</b> questions that ask you to design an algorithm, analyze a given one, or both.</li>
+  </ul>
+
+  <h3 style="border-top:none;margin-top:1em;padding-top:0">Estimated topic weights</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Block</th><th>Topic</th><th>Est. weight</th><th></th><th>Source</th></tr>
+    <tr><td>5</td><td>Dynamic programming</td><td><b>~25%</b></td><td><span class="wbar" style="width:125px"></span></td><td><span class="pill e1">Exam 1</span> <span class="pill fps">Final practice set</span></td></tr>
+    <tr><td>3 + 4</td><td>Recurrences + divide &amp; conquer</td><td><b>~23%</b></td><td><span class="wbar" style="width:115px"></span></td><td><span class="pill e1">Exam 1</span> <span class="pill fps">Final practice set</span></td></tr>
+    <tr><td>9 + 10</td><td>DFS, topological sort, SCC, DAG paths</td><td><b>~22%</b></td><td><span class="wbar" style="width:110px"></span></td><td><span class="pill new">NEW since Exam 2</span></td></tr>
+    <tr><td>7 + 8</td><td>MST + shortest paths</td><td><b>~14%</b></td><td><span class="wbar" style="width:70px"></span></td><td><span class="pill e2">Exam 2</span> <span class="pill hw5">HW5 (new problems)</span></td></tr>
+    <tr><td>1</td><td>Asymptotic growth</td><td><b>~8%</b></td><td><span class="wbar" style="width:40px"></span></td><td><span class="pill e1">Exam 1</span> <span class="pill fps">Final practice set</span></td></tr>
+    <tr><td>6</td><td>Greedy (activity selection, Huffman)</td><td><b>~5%</b></td><td><span class="wbar" style="width:25px"></span></td><td><span class="pill e2">Exam 2</span></td></tr>
+    <tr><td>2</td><td>Induction &amp; loop invariants</td><td><b>~3%</b></td><td><span class="wbar" style="width:15px"></span></td><td><span class="pill e1">Exam 1</span></td></tr>
+  </table></div>
+
+  <div class="box note"><span class="bt">Why greedy and loop invariants aren't zero</span>
+  <p>You guessed these two might not be on the exam, and the practice sets support that: neither has a greedy or invariant problem. But MST and Dijkstra <i>are</i> greedy algorithms, and HW5 Q1 ("show that at each step, S is a superset of some MST") <i>is</i> a loop-invariant proof. So this guide covers them lightly and teaches invariants through the MST proofs where they show up.</p></div>
+
+  <h3>Badges used in this guide</h3>
+  <div class="legend-row">
+    <span class="pill w">~25%</span> estimated share of the exam
+    <span class="pill new">NEW since Exam 2</span> never tested yet: learn from scratch
+    <span class="pill e1">Exam 1</span> <span class="pill e2">Exam 2</span> review material
+    <span class="pill fps">Final practice set</span> problem taken from <i>DC_AG_probs</i> or <i>DP_probs</i>
+    <span class="pill hw5">HW5</span> post-Exam-2 homework
+  </div>
+  <p><span class="stars">★★★</span> = very likely to appear and worth many points. <span class="stars">★★</span> = likely. <span class="stars">★</span> = possible.</p>
+
+  <h3>How the blocks build on each other</h3>
+  <p>Blocks are in <b>learning order</b>, not weight order. Each one uses tools from earlier blocks:</p>
+  <pre>1 Asymptotic growth ──► 3 Recurrences ──► 4 Divide &amp; conquer
+2 Induction / invariants ─┘        │
+                                   ▼
+                     5 Dynamic programming ──► 6 Greedy
+                                   │               │
+                                   ▼               ▼
+                 7 Graph basics + MST  ──►  8 Shortest paths
+                                   │               │
+                                   ▼               ▼
+                     9 DFS (NEW) ──────► 10 DAG paths (NEW: DFS + DP + relaxation)
+                                   ▼
+                     11 Mock final  ·  12 Cheat sheets</pre>
+
+  <div class="box exam"><span class="bt">How to use each block</span>
+  <ol style="margin:.2rem 0 0;padding-left:1.2rem">
+    <li>Read the <b>intuition</b> and <b>vocabulary</b> boxes first.</li>
+    <li>Trace the <b>worked example</b> on paper yourself before reading the answer table.</li>
+    <li>Answer the <b>learning checks</b>. They're clickable and graded instantly; your score is in the sidebar.</li>
+    <li>Write out the <b>practice problems</b> as if on the exam, <i>then</i> open the solution and grade yourself against the professor's answer format.</li>
+    <li>Tick "I've finished this block" at the bottom. Your progress shows in the sidebar and is remembered in this browser.</li>
+  </ol></div>
+
+  <div class="box fix"><span class="bt">Errors in the student notes (corrected in this guide)</span>
+  <ul style="margin:.2rem 0 0">
+    <li><i>Exam 1 notes:</i> "T(n) = 7 + T(n/2) + n²" should be <b>7T(n/2) + n²</b> → Θ(n<sup>log₂7</sup>).</li>
+    <li><i>Exam 1 notes:</i> "3T(n/2) + n … case 2" is really <b>Case 1</b> (leaf-dominated) → Θ(n<sup>log₂3</sup>).</li>
+    <li><i>Exam 1 notes:</i> matrix chain "overall time O(n)" is the time <i>per subproblem</i>. The total is <b>O(n³)</b>.</li>
+    <li><i>Exam 2 notes:</i> the Floyd–Warshall "use k" term should be <b>SP[u,k,k−1] + SP[k,v,k−1]</b>.</li>
+    <li><i>DC_AG_probs (MissingNo):</i> the midpoint ⌊(p−q)/2⌋ is almost certainly a typo for <b>⌊(p+q)/2⌋</b>.</li>
+  </ul></div>
+
+  <label class="markdone"><input type="checkbox" data-done="b0"> I've read the overview</label>
+</section>
+<section class="block" id="b1">
+  <div class="bhead"><span class="bnum">Block 1</span><h2>Asymptotic growth</h2>
+    <span class="pill w">~8% of exam</span><span class="pill e1">Exam 1 review</span><span class="pill fps">Final practice set: DC_AG p.1</span><span class="stars">★★</span></div>
+  <p class="builds"><b>Builds on:</b> nothing; this is the foundation. <b>Used by:</b> every later block, because every algorithm's running time is stated in this notation.</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">1.1 What "asymptotic growth" means</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>When we analyze an algorithm, we don't care if it takes 3 seconds or 5 seconds on some laptop. We care how its running time <b>grows as the input size n gets huge</b>. An algorithm that does 1000n steps will eventually beat one that does n² steps (once n &gt; 1000), so we say n² <i>grows faster</i>. Asymptotic notation is a language for comparing growth rates while <b>ignoring constant factors and small inputs</b>.</p></div>
+
+  <div class="box def"><span class="bt">Vocabulary</span>
+  <ul>
+    <li><b>n</b>: the input size (number of elements, number of bits, number of vertices, …).</li>
+    <li><b>f(n), g(n)</b>: functions, usually running times.</li>
+    <li>Two functions <b>grow at the same rate</b> if they differ by at most a constant factor. That's the professor's definition in <i>ContentSoFar2</i>. Example: 10n² and n²/10 grow at the same rate.</li>
+  </ul></div>
+
+  <h4>The five notations (think of them as ≤, &lt;, =, ≥, &gt; for growth rates)</h4>
+  <div class="tw"><table class="t">
+    <tr><th>Notation</th><th>Read as</th><th>Like</th><th>Meaning (professor's wording)</th><th>Limit test: f(n)/g(n) → ?</th></tr>
+    <tr><td>f = <b>o</b>(g)</td><td>little-o</td><td>&lt;</td><td>strict upper bound: g is asymptotically larger, <i>not</i> equal</td><td>0</td></tr>
+    <tr><td>f = <b>O</b>(g)</td><td>big-O</td><td>≤</td><td>upper bound: g is asymptotically equal or larger</td><td>a finite constant (could be 0)</td></tr>
+    <tr><td>f = <b>Θ</b>(g)</td><td>Theta</td><td>=</td><td>tight bound: asymptotically equal</td><td>a constant c with 0 &lt; c &lt; ∞</td></tr>
+    <tr><td>f = <b>Ω</b>(g)</td><td>big-Omega</td><td>≥</td><td>lower bound: g is asymptotically equal or smaller</td><td>&gt; 0 (could be ∞)</td></tr>
+    <tr><td>f = <b>ω</b>(g)</td><td>little-omega</td><td>&gt;</td><td>strict lower bound: g is asymptotically smaller, <i>not</i> equal</td><td>∞</td></tr>
+  </table></div>
+  <p>The <b>limit test</b> is the fastest way to decide: compute f(n)/g(n) as n → ∞ and read off the row. Note that if f = Θ(g), then f is <i>also</i> O(g) and Ω(g), but <i>not</i> o(g) or ω(g).</p>
+
+  <div class="check"><div class="lab">Learning check 1.1</div>
+    <div class="mcq" data-a="c"><p>f(n) = 3n² + 100n and g(n) = n². Which is true?</p>
+      <ol><li>f = o(g)</li><li>f = ω(g)</li><li>f = Θ(g)</li><li>f = O(g) but not Ω(g)</li></ol>
+      <div class="ex">f/g = 3 + 100/n → 3, a positive constant, so <b>Θ</b>. The 100n is a lower-order term and the 3 is a constant factor; neither matters.</div></div>
+    <div class="mcq" data-a="b"><p>If f(n) = O(g(n)), which one is guaranteed?</p>
+      <ol><li>f = Θ(g)</li><li>g = Ω(f)</li><li>f = o(g)</li><li>g = O(f)</li></ol>
+      <div class="ex">O is "≤", so g "≥" f, which is <b>g = Ω(f)</b>. The others could be false: n = O(n²) but n ≠ Θ(n²) and n² ≠ O(n).</div></div>
+  </div>
+
+  <h3>1.2 The growth ladder and the rules you need</h3>
+  <p>Memorize this ordering, from slowest-growing to fastest-growing (each one is little-o of the next):</p>
+  <pre>1  &lt;  lg lg n  &lt;  lg n  &lt;  (lg n)²  &lt;  √n  &lt;  n  &lt;  n lg n  &lt;  n²  &lt;  n³  &lt;  2ⁿ  &lt;  3ⁿ  &lt;  n!  &lt;  nⁿ
+   └ logarithms ┘   └ polylog ┘   └──── polynomials ────┘  └ exponentials ┘</pre>
+
+  <h4>Rules (from ContentSoFar2 and HW1)</h4>
+  <ol>
+    <li><b>Sums: the biggest term wins.</b> n³ + n² lg n + 50 = Θ(n³). (Lower-order terms are unimportant.)</li>
+    <li><b>Products: every factor matters.</b> n² lg n is <i>not</i> Θ(n²); the lg n factor makes it larger. (Every non-constant factor is important.)</li>
+    <li><b>Constant factors don't matter:</b> 6n² = Θ(n²/6).</li>
+    <li><b>Log bases don't matter:</b> log₂ n, log₃ n, log₁₀ n are all Θ(lg n), since log<sub>a</sub> n = log<sub>b</sub> n / log<sub>b</sub> a, a constant factor.</li>
+    <li><b>Powers inside a log don't matter:</b> lg(n⁵) = 5 lg n = Θ(lg n). Constant multipliers inside don't either: lg(5n) = lg 5 + lg n = Θ(lg n).</li>
+    <li><b>Powers outside a log DO matter:</b> (lg n)² = ω(lg n).</li>
+    <li><b>Exponential bases DO matter:</b> 4ⁿ = o(5ⁿ), because 4ⁿ/5ⁿ = (4/5)ⁿ → 0. Also 2<sup>2n</sup> = 4ⁿ, which is not Θ(2ⁿ).</li>
+    <li><b>Any polynomial beats any polylog:</b> lg¹⁰⁰ n = o(n<sup>0.01</sup>). <b>Any exponential beats any polynomial:</b> n¹⁰⁰ = o(1.01ⁿ).</li>
+    <li><b>Factorials:</b> (n+1)! / (n−1)! = (n+1)·n, which grows, so (n+1)! = ω((n−1)!).</li>
+  </ol>
+
+  <div class="box def"><span class="bt">Log identities you'll use constantly (Blocks 3–4)</span>
+  <ul>
+    <li>lg n means log₂ n. log<sub>b</sub> n = i means b<sup>i</sup> = n.</li>
+    <li>log(xy) = log x + log y · log(x/y) = log x − log y · log(x<sup>k</sup>) = k log x</li>
+    <li><b>a<sup>log<sub>b</sub> c</sup> = c<sup>log<sub>b</sub> a</sup></b> (turns 3<sup>log<sub>3/2</sub> n</sup> into n<sup>log<sub>3/2</sub> 3</sup>; used in recursion trees)</li>
+    <li>Geometric series: Σ<sub>i=0..k</sub> rⁱ = (r<sup>k+1</sup> − 1)/(r − 1). If r &lt; 1, the sum is Θ(1) (the first term dominates). If r &gt; 1, the sum is Θ(r<sup>k</sup>) (the last term dominates). If r = 1, the sum is k + 1.</li>
+    <li>Arithmetic series: 1 + 2 + … + k = k(k+1)/2 = Θ(k²). Harmonic series: 1 + 1/2 + … + 1/k = Θ(lg k).</li>
+  </ul></div>
+
+  <div class="box trap"><span class="bt">Common traps</span>
+  <ul>
+    <li>Thinking 2ⁿ and 3ⁿ are "both exponential so Θ of each other." They aren't: (2/3)ⁿ → 0.</li>
+    <li>Thinking n² lg n = Θ(n²). The product rule says lg n matters.</li>
+    <li>Thinking √n is slower than lg n. √n = n<sup>0.5</sup> is a polynomial, so it beats every polylog.</li>
+  </ul></div>
+
+  <div class="check"><div class="lab">Learning check 1.2</div>
+    <div class="mcq" data-a="a"><p>Compare a = n² lg n and b = n (lg n)².</p>
+      <ol><li>a = ω(b)</li><li>a = Θ(b)</li><li>a = o(b)</li><li>They can't be compared</li></ol>
+      <div class="ex">a/b = n/lg n → ∞, so <b>a = ω(b)</b>. Cancel the common n lg n, then compare n against lg n.</div></div>
+    <div class="mcq" data-a="b"><p>Compare a = lg(5n) and b = lg(n⁵).</p>
+      <ol><li>a = o(b)</li><li>a = Θ(b)</li><li>a = ω(b)</li><li>a = o(b) only for large n</li></ol>
+      <div class="ex">a = lg 5 + lg n and b = 5 lg n. Both are Θ(lg n), so <b>Θ</b>. Constants inside or in front of a log don't matter.</div></div>
+    <div class="mcq" data-a="d"><p>Which list is in increasing order of growth?</p>
+      <ol><li>√n, lg² n, n lg n, 2ⁿ</li><li>lg n, n, 2ⁿ, n¹⁰</li><li>n lg n, n², n!, 3ⁿ</li><li>lg² n, √n, n lg n, 3ⁿ</li></ol>
+      <div class="ex">lg² n &lt; √n (polylog &lt; polynomial) &lt; n lg n &lt; 3ⁿ. In A, √n beats lg² n. In B, n¹⁰ &lt; 2ⁿ. In C, 3ⁿ &lt; n!.</div></div>
+  </div>
+
+  <div class="prac"><div class="lab">Practice: DC_AG_probs page 1 (exam style)</div>
+  <p class="q">For each pair, state whether a is o, Θ, or ω of b (equivalently: which grows faster), with a one-line justification. <i>(Superscripts in the PDF didn't come through cleanly. I've read 2ⁿ-style terms as exponentials, which is what the pairing suggests; where a literal reading changes the answer, the solution says so.)</i></p>
+  <div class="tw"><table class="t">
+    <tr><th>#</th><th>a</th><th>b</th><th>#</th><th>a</th><th>b</th></tr>
+    <tr><td>1</td><td>n³</td><td>n²</td><td>6</td><td>(n+1)!</td><td>(n−1)!</td></tr>
+    <tr><td>2</td><td>4ⁿ</td><td>5ⁿ</td><td>7</td><td>lg(5n)</td><td>lg(n⁵)</td></tr>
+    <tr><td>3</td><td>√n</td><td>lg n</td><td>8</td><td>10n²</td><td>n²/10</td></tr>
+    <tr><td>4</td><td>n² lg n</td><td>n (lg n)²</td><td>9</td><td>n² + 2ⁿ</td><td>n² + 4ⁿ</td></tr>
+    <tr><td>5</td><td>n³</td><td>3ⁿ</td><td>10</td><td>n² + 2ⁿ</td><td>n⁴ + 2ⁿ</td></tr>
+  </table></div>
+  <details class="sol"><summary>Show solutions</summary>
+  <ol>
+    <li><b>ω</b>: n³/n² = n → ∞.</li>
+    <li><b>o</b>: (4/5)ⁿ → 0; exponential bases matter. <i>(If the PDF means 4n vs 5n: Θ.)</i></li>
+    <li><b>ω</b>: a polynomial (n<sup>0.5</sup>) beats any log.</li>
+    <li><b>ω</b>: ratio is n/lg n → ∞.</li>
+    <li><b>o</b>: exponentials beat polynomials. <i>(If 3n: n³ is ω.)</i></li>
+    <li><b>ω</b>: ratio is (n+1)n → ∞.</li>
+    <li><b>Θ</b>: both are Θ(lg n).</li>
+    <li><b>Θ</b>: they differ by a constant factor of 100.</li>
+    <li><b>o</b>: sums are dominated by the biggest term, so it's 2ⁿ vs 4ⁿ, and 4ⁿ = (2ⁿ)². <i>(If literally n²+2n vs n²+4n: Θ.)</i></li>
+    <li><b>Θ</b>: both sums are dominated by 2ⁿ, so the n² vs n⁴ difference disappears. <i>(If literally n²+2n vs n⁴+2n: o.)</i></li>
+  </ol>
+  </details>
+
+  <p class="q">HW1-style: order these from slowest to fastest growing, grouping any that are Θ of each other: n lg n, 2<sup>2n</sup>, log₃ n, 6n², (lg n)², 3ⁿ, √n, log₁₀(n²), n!, n³.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>{log₃ n, log₁₀(n²)} &lt; (lg n)² &lt; √n &lt; n lg n &lt; 6n² &lt; n³ &lt; 3ⁿ &lt; 2<sup>2n</sup> (= 4ⁿ) &lt; n!</p>
+  <p>Key steps: log₁₀(n²) = 2 log₁₀ n is Θ(lg n), the same group as log₃ n. 2<sup>2n</sup> = 4ⁿ beats 3ⁿ. And n! beats every cⁿ, since n! has n factors and most of them are bigger than any fixed c.</p>
+  </details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b1"> I've finished this block</label>
+</section>
+<section class="block" id="b2">
+  <div class="bhead"><span class="bnum">Block 2</span><h2>Proof foundations: induction &amp; loop invariants</h2>
+    <span class="pill w">~3% of exam</span><span class="pill e1">Exam 1 review</span><span class="stars">★</span></div>
+  <p class="builds"><b>Builds on:</b> basic logic. <b>Used by:</b> every correctness proof later. D&amp;C and greedy proofs use <i>"assume for induction the smaller cases are correct,"</i> and the MST proofs in Block 7 are loop invariants.</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">2.1 Proof by induction (the engine behind everything)</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>Dominoes. If the first domino falls (<b>basis</b>), and every falling domino knocks over the next one (<b>inductive step</b>), then all of them fall. To prove a statement P(n) for every n ≥ 0: prove P(0), then prove "if P(k) is true, then P(k+1) is true."</p></div>
+  <div class="box def"><span class="bt">Vocabulary</span>
+  <ul>
+    <li><b>Basis step:</b> prove the smallest case directly.</li>
+    <li><b>Inductive hypothesis (IH):</b> the assumption that P holds for smaller cases.</li>
+    <li><b>Strong induction:</b> assume P holds for <i>all</i> smaller sizes, not just k. This is what recursive algorithms use: "assume the recursive calls (on smaller inputs) return correct answers."</li>
+    <li><b>Direct proof of p → q:</b> assume p, derive q. <b>Vacuous proof:</b> p is false, so p → q is automatically true. <b>Trivial proof:</b> q is true outright. <b>Contradiction:</b> assume the opposite and derive something impossible.</li>
+  </ul></div>
+  <div class="box tmpl"><span class="bt">How induction appears in this course</span>
+  <p><b>Recursive algorithm correctness:</b> "Base case: [small input] is handled correctly because … . Recursive case: assume for induction the recursive calls correctly return [what they promise] on their smaller inputs. Then the combine step produces the correct answer because …"</p></div>
+
+  <h3>2.2 Loop invariants</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>A loop invariant is a sentence that is <b>true every time you reach the top of the loop</b>. You pick it so that, once the loop ends, the invariant <i>plus the fact that the loop stopped</i> tells you the program is correct. It's induction over loop iterations.</p></div>
+
+  <div class="box tmpl"><span class="bt">The four parts (the professor's structure)</span>
+  <ol>
+    <li><b>Initialization</b> (the base case): the invariant is true before the first iteration.</li>
+    <li><b>Maintenance</b> (the inductive step): if it's true before an iteration, it's still true after.</li>
+    <li><b>Termination:</b> the loop actually stops. Usually some quantity strictly increases or decreases toward a bound.</li>
+    <li><b>Partial correctness:</b> when the loop stops, invariant + stopping condition ⇒ the output is correct.</li>
+  </ol></div>
+
+  <h4>Worked example: sum of a list (from the Exam 1 notes)</h4>
+  <pre>result ← 0; i ← 0
+while i &lt; n:
+    result ← result + a[i]
+    i ← i + 1
+return result</pre>
+  <p><b>Invariant:</b> result = a[0] + a[1] + … + a[i−1], the sum of the first i elements.</p>
+  <ul>
+    <li><b>Initialization:</b> i = 0, and the sum of zero elements is 0 = result. ✓</li>
+    <li><b>Maintenance:</b> suppose result = a[0]+…+a[i−1]. The body adds a[i] and then increments i, so now result = a[0]+…+a[i<sub>new</sub>−1]. ✓</li>
+    <li><b>Termination:</b> i increases by 1 every iteration, so it eventually reaches n.</li>
+    <li><b>Partial correctness:</b> at exit i = n, so result = a[0]+…+a[n−1], the whole sum. ✓</li>
+  </ul>
+
+  <h4>Worked example: search (Exam 1 notes)</h4>
+  <p>The loop checks whether target = a[i], sets result ← true if so, then increments i. <b>Invariant:</b> "result is true exactly when target appears in a[0..i−1]." (The notes also caught a bug: the original loop never incremented i, so it would never terminate. That's the <i>termination</i> part failing.)</p>
+
+  <div class="box exam"><span class="bt">How it could be tested</span>
+  <p>Given a short loop, "state a loop invariant that proves this correct" (HW1 Q2 partition, HW2 counting sort). Or a proof that a greedy algorithm's partial solution stays extendable, like Kruskal's "S ⊆ some MST" (Block 7) and HW5 Q1 "S ⊇ some MST."</p></div>
+
+  <div class="check"><div class="lab">Learning check 2</div>
+    <div class="mcq" data-a="b"><p>Which loop-invariant step corresponds to the <i>inductive step</i> of induction?</p>
+      <ol><li>Initialization</li><li>Maintenance</li><li>Termination</li><li>Partial correctness</li></ol>
+      <div class="ex">Maintenance: true before an iteration ⇒ true after it. Initialization is the base case.</div></div>
+    <div class="mcq" data-a="c"><p>A student's invariant is true initially and maintained, but the loop variable never changes. Which part of the proof fails?</p>
+      <ol><li>Initialization</li><li>Maintenance</li><li>Termination</li><li>None, the proof is fine</li></ol>
+      <div class="ex">Nothing moves toward the exit condition, so you can't show the loop stops. That's exactly the bug in the Exam 1 notes' search loop.</div></div>
+  </div>
+
+  <div class="prac"><div class="lab">Practice (exam style)</div>
+  <p class="q">1. Partial sums: given a[0..n−1], the loop below fills b[j] = a[0]+…+a[j]. State a loop invariant and sketch all four parts.</p>
+  <pre>sum ← 0; i ← 0
+while i &lt; n:
+    sum ← sum + a[i]; b[i] ← sum; i ← i + 1</pre>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>Invariant:</b> sum = a[0]+…+a[i−1], and for every 0 ≤ j &lt; i, b[j] = a[0]+…+a[j].</p>
+  <p><b>Init:</b> i = 0, so sum = 0 is the empty sum, and there is no j &lt; 0, so the second part is vacuously true. <b>Maintenance:</b> adding a[i] makes sum = a[0]+…+a[i], which is exactly what b[i] should hold; we store it, then i increases by one. Earlier b entries are untouched. <b>Termination:</b> i increases by 1 each time, up to n. <b>Partial correctness:</b> at i = n, every b[j] for j &lt; n is the correct prefix sum.</p></details>
+
+  <p class="q">2. (HW2 counting sort, first loop) C starts all zeros, and for i = 0..n−1 the loop does C[A[i]] ← C[A[i]] + 1. State the invariant.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>"For each value k, C[k] is the number of times k appears in the first i elements of A." Init: i = 0 and all counts are 0 ✓. Maintenance: the new element A[i] has its count incremented ✓. At exit, i = n, so C[k] counts the whole array.</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b2"> I've finished this block</label>
+</section>
+<section class="block" id="b3">
+  <div class="bhead"><span class="bnum">Block 3</span><h2>Recurrences: recursion trees &amp; the Master Theorem</h2>
+    <span class="pill w">~10% of exam</span><span class="pill e1">Exam 1 review</span><span class="pill fps">Final practice set: DC_AG</span><span class="stars">★★★</span></div>
+  <p class="builds"><b>Builds on:</b> Block 1 (growth rates, logs, geometric series). <b>Used by:</b> Block 4 (every divide &amp; conquer question ends with "write and solve the recurrence").</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">3.1 What a recurrence is</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>A recursive algorithm's running time is defined in terms of <i>itself on smaller inputs</i>. Merge sort on n items does two merge sorts on n/2 items plus a linear-time merge, so <b>T(n) = 2T(n/2) + n</b>. That equation is a <b>recurrence</b>. "Solving" it means finding a closed-form Θ bound, like Θ(n lg n).</p></div>
+  <div class="box def"><span class="bt">Reading T(n) = a·T(n/b) + f(n)</span>
+  <ul>
+    <li><b>a</b> = number of recursive calls (subproblems) made by one call.</li>
+    <li><b>b</b> = shrink factor: each subproblem has size n/b.</li>
+    <li><b>f(n)</b> = work done <i>outside</i> the recursive calls: splitting plus combining.</li>
+    <li>Base case: T(1) = Θ(1) (assumed unless stated).</li>
+  </ul></div>
+
+  <h3>3.2 The recursion-tree (iteration) method <span class="stars">★★★</span></h3>
+  <p>This is the professor's preferred way to <i>derive</i> a solution (HW1 and HW2 both asked for it). Draw the tree of calls, compute the work on each level, and add up the levels.</p>
+  <figure class="g">
+  <svg viewBox="0 0 600 250" width="600" height="250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="13">
+    <g stroke="#9aa0a6" stroke-width="1.4">
+      <line x1="230" y1="40" x2="130" y2="88"/><line x1="230" y1="40" x2="330" y2="88"/>
+      <line x1="130" y1="104" x2="80" y2="150"/><line x1="130" y1="104" x2="180" y2="150"/>
+      <line x1="330" y1="104" x2="280" y2="150"/><line x1="330" y1="104" x2="380" y2="150"/>
+    </g>
+    <g text-anchor="middle" fill="#1f2328">
+      <rect x="205" y="18" width="50" height="24" rx="6" fill="#e3f1f0" stroke="#0f6e6e"/><text x="230" y="35">n</text>
+      <rect x="105" y="84" width="50" height="24" rx="6" fill="#e3f1f0" stroke="#0f6e6e"/><text x="130" y="101">n/2</text>
+      <rect x="305" y="84" width="50" height="24" rx="6" fill="#e3f1f0" stroke="#0f6e6e"/><text x="330" y="101">n/2</text>
+      <text x="80" y="164">n/4</text><text x="180" y="164">n/4</text><text x="280" y="164">n/4</text><text x="380" y="164">n/4</text>
+      <text x="230" y="195" fill="#5b6370">⋮</text>
+      <text x="230" y="230">1  1  1  1  1  1  1  1  …  1   (n leaves)</text>
+    </g>
+    <g fill="#0f6e6e" font-weight="600">
+      <text x="440" y="35">level 0:  1 × n = n</text>
+      <text x="440" y="101">level 1:  2 × n/2 = n</text>
+      <text x="440" y="164">level 2:  4 × n/4 = n</text>
+      <text x="440" y="230">lg n + 1 levels</text>
+    </g>
+  </svg>
+  <figcaption>Recursion tree for T(n) = 2T(n/2) + n. Every level does n work, and there are about lg n levels, so the total is Θ(n lg n).</figcaption></figure>
+
+  <div class="box tmpl"><span class="bt">The recursion-tree recipe (ContentSoFar2): fill in this table every time</span>
+  <div class="tw"><table class="t">
+    <tr><th>Question</th><th>For T(n) = aT(n/b) + f(n)</th></tr>
+    <tr><td># subproblems at level i</td><td>a<sup>i</sup></td></tr>
+    <tr><td>size of each subproblem</td><td>n / b<sup>i</sup></td></tr>
+    <tr><td>work per subproblem</td><td>f(n / b<sup>i</sup>)</td></tr>
+    <tr><td>work for the whole level</td><td>a<sup>i</sup> · f(n / b<sup>i</sup>)</td></tr>
+    <tr><td># levels</td><td>base case at n/b<sup>i</sup> = 1, so i = log<sub>b</sub> n</td></tr>
+    <tr><td>total</td><td>Σ<sub>i=0..log<sub>b</sub>n</sub> a<sup>i</sup> f(n/b<sup>i</sup>)</td></tr>
+  </table></div></div>
+
+  <h4>Worked example A: T(n) = 2T(n/2) + n² (Exam 1 notes)</h4>
+  <p>Level i: 2<sup>i</sup> subproblems, each of size n/2<sup>i</sup> and doing (n/2<sup>i</sup>)² = n²/4<sup>i</sup> work. Level total: 2<sup>i</sup> · n²/4<sup>i</sup> = n²/2<sup>i</sup>.</p>
+  <p>Sum: n² · Σ (1/2)<sup>i</sup>. This is a geometric series with ratio 1/2 &lt; 1, so it converges to a constant (≤ 2). <b>T(n) = Θ(n²)</b>. The <i>root dominates</i>.</p>
+
+  <h4>Worked example B: T(n) = 3T(2n/3) + 1 (Exam 1 notes)</h4>
+  <p>Level i: 3<sup>i</sup> subproblems of size (2/3)<sup>i</sup>n, each doing 1 unit of work, so level total = 3<sup>i</sup>. Number of levels: (2/3)<sup>i</sup>n = 1 ⇒ i = log<sub>3/2</sub> n.</p>
+  <p>Sum: Σ 3<sup>i</sup> for i up to log<sub>3/2</sub> n. Ratio 3 &gt; 1, so the last term dominates: Θ(3<sup>log<sub>3/2</sub> n</sup>) = <b>Θ(n<sup>log<sub>3/2</sub> 3</sup>)</b> ≈ n<sup>2.71</sup>, using a<sup>log<sub>b</sub>c</sup> = c<sup>log<sub>b</sub>a</sup>. The <i>leaves dominate</i>.</p>
+
+  <h4>Worked example C: T(n) = T(n/5) + T(7n/10) + n (median of medians, Block 4)</h4>
+  <p>The subproblems aren't equal sizes, so the Master Theorem can't be used. But each level's total size is at most (1/5 + 7/10) = 9/10 of the level above. So level i does at most (9/10)<sup>i</sup> n work, and the total is ≤ n · Σ (9/10)<sup>i</sup> = 10n. <b>T(n) = O(n)</b>.</p>
+
+  <h4>Worked example D: T(n) = T(n−1) + n (not Master form!)</h4>
+  <p>The problem shrinks by <i>subtracting</i> 1, not dividing, so the "tree" is a chain of n levels. The work at the level with size k is k. Total: n + (n−1) + … + 1 = n(n+1)/2 = <b>Θ(n²)</b>. This is the recursive selection sort from DC_AG_probs (Block 4.4).</p>
+
+  <h4>Worked example E (HW1 Q3): T(n) = 2T(n/2) + n / lg n</h4>
+  <p>Level i: 2<sup>i</sup> · (n/2<sup>i</sup>)/lg(n/2<sup>i</sup>) = n / (lg n − i). Summing over i = 0 … lg n − 1 gives n · (1/lg n + 1/(lg n − 1) + … + 1/1) = n · H<sub>lg n</sub>, where H is the harmonic sum, which is Θ(lg lg n). <b>T(n) = Θ(n lg lg n)</b>.</p>
+
+  <h4>Worked example F (HW2 Q3): T(n) = 2T(n/2) + n lg n</h4>
+  <p>Level i: 2<sup>i</sup> · (n/2<sup>i</sup>) lg(n/2<sup>i</sup>) = n(lg n − i). Sum: n · Σ<sub>i=0..lg n</sub>(lg n − i) = n · Θ(lg² n) (an arithmetic series). <b>T(n) = Θ(n lg² n)</b>.</p>
+
+  <div class="check"><div class="lab">Learning check 3.2</div>
+    <div class="mcq" data-a="b"><p>In the recursion tree for T(n) = 4T(n/2) + n, what is the total work on level i?</p>
+      <ol><li>n</li><li>2<sup>i</sup> n</li><li>4<sup>i</sup> n</li><li>n/2<sup>i</sup></li></ol>
+      <div class="ex">4<sup>i</sup> subproblems × (n/2<sup>i</sup>) work each = 2<sup>i</sup> n. The ratio is 2 &gt; 1, so the leaves dominate: Θ(n<sup>log₂4</sup>) = Θ(n²).</div></div>
+    <div class="mcq" data-a="c"><p>How many levels does the recursion tree for T(n) = 3T(n/4) + n have?</p>
+      <ol><li>lg n</li><li>log₃ n</li><li>log₄ n</li><li>n/4</li></ol>
+      <div class="ex">Sizes shrink by a factor of 4 each level, and we stop when n/4<sup>i</sup> = 1. The number of calls (3) doesn't affect the depth.</div></div>
+  </div>
+
+  <h3>3.3 The Master Theorem <span class="stars">★★★</span></h3>
+  <div class="box intu"><span class="bt">Intuition: where does the work live?</span>
+  <p>Running the recursion-tree recipe on T(n) = aT(n/b) + n<sup>d</sup> gives level i work n<sup>d</sup>·(a/b<sup>d</sup>)<sup>i</sup>, a geometric series with ratio r = a/b<sup>d</sup>. There are only three possibilities:</p>
+  <ul>
+    <li><b>r &lt; 1:</b> the work shrinks going down, so the <b>root dominates</b>: Θ(f(n)).</li>
+    <li><b>r = 1:</b> every level does the same work: <b>(work per level) × (# levels)</b> = Θ(n<sup>d</sup> lg n).</li>
+    <li><b>r &gt; 1:</b> the work grows going down, so the <b>leaves dominate</b>. There are a<sup>log<sub>b</sub>n</sup> = n<sup>log<sub>b</sub>a</sup> leaves.</li>
+  </ul>
+  <p>r &lt; 1 is the same as d &gt; log<sub>b</sub>a. That's why the theorem compares f(n) with <b>n<sup>log<sub>b</sub> a</sup></b>, the number of leaves.</p></div>
+
+  <div class="box tmpl"><span class="bt">Master Theorem (for T(n) = aT(n/b) + f(n), a ≥ 1, b &gt; 1)</span>
+  <p>Compute <b>n<sup>log<sub>b</sub> a</sup></b> and compare it to f(n):</p>
+  <ol>
+    <li><b>Case 1 (leaves dominate):</b> f(n) is <i>polynomially smaller</i>, meaning f(n) = O(n<sup>log<sub>b</sub>a − ε</sup>) for some ε &gt; 0. Then <b>T(n) = Θ(n<sup>log<sub>b</sub> a</sup>)</b>.</li>
+    <li><b>Case 2 (all levels equal):</b> f(n) = Θ(n<sup>log<sub>b</sub> a</sup>). Then <b>T(n) = Θ(n<sup>log<sub>b</sub> a</sup> lg n)</b>.</li>
+    <li><b>Case 3 (root dominates):</b> f(n) is <i>polynomially larger</i>, meaning f(n) = Ω(n<sup>log<sub>b</sub>a + ε</sup>), <b>and</b> the regularity condition holds: a·f(n/b) ≤ c·f(n) for some c &lt; 1. Then <b>T(n) = Θ(f(n))</b>.</li>
+  </ol>
+  <p><b>Write-up the professor expects:</b> "a = __, b = __, f(n) = __. Compare n<sup>log<sub>b</sub>a</sup> = n<sup>__</sup> with f(n). [Which one is bigger, and by a polynomial factor?] So Case __, T(n) = Θ(__)."</p></div>
+
+  <div class="box trap"><span class="bt">The gap: when the Master Theorem does NOT apply</span>
+  <p>"Polynomially" smaller or larger means by a factor of n<sup>ε</sup>. If the two functions differ by <i>less</i> than that, for example by a lg n factor, none of the three cases apply. Use a recursion tree instead:</p>
+  <ul>
+    <li>T(n) = 2T(n/2) + n/lg n: n vs n/lg n differ only by lg n → gap → Θ(n lg lg n) (Example E).</li>
+    <li>T(n) = 2T(n/2) + n lg n: differ only by lg n → gap → Θ(n lg² n) (Example F).</li>
+    <li>Unequal splits (T(n/5) + T(7n/10)) and subtract-style recurrences (T(n−1)) are not Master form at all.</li>
+  </ul></div>
+
+  <h4>Worked examples (HW2 Q1 and class)</h4>
+  <div class="tw"><table class="t">
+    <tr><th>Recurrence</th><th>n<sup>log<sub>b</sub>a</sup></th><th>vs f(n)</th><th>Case</th><th>Answer</th></tr>
+    <tr><td>2T(n/2) + n (merge sort)</td><td>n<sup>1</sup></td><td>equal</td><td>2</td><td>Θ(n lg n)</td></tr>
+    <tr><td>3T(n/2) + n (Karatsuba)</td><td>n<sup>log₂3</sup> ≈ n<sup>1.585</sup></td><td>f smaller</td><td>1</td><td>Θ(n<sup>log₂3</sup>)</td></tr>
+    <tr><td>4T(n/2) + n (naive multiply)</td><td>n²</td><td>f smaller</td><td>1</td><td>Θ(n²)</td></tr>
+    <tr><td>7T(n/2) + n² (Strassen)</td><td>n<sup>log₂7</sup> ≈ n<sup>2.81</sup></td><td>f smaller</td><td>1</td><td>Θ(n<sup>log₂7</sup>)</td></tr>
+    <tr><td>4T(n/2) + n²</td><td>n²</td><td>equal</td><td>2</td><td>Θ(n² lg n)</td></tr>
+    <tr><td>(3/2)T(n/2) + n</td><td>n<sup>log₂1.5</sup> ≈ n<sup>0.585</sup></td><td>f larger</td><td>3</td><td>Θ(n)</td></tr>
+    <tr><td>2T(n/8) + n³</td><td>n<sup>1/3</sup></td><td>f larger</td><td>3</td><td>Θ(n³)</td></tr>
+    <tr><td>6T(n/3) + n</td><td>n<sup>log₃6</sup> ≈ n<sup>1.63</sup></td><td>f smaller</td><td>1</td><td>Θ(n<sup>log₃6</sup>)</td></tr>
+    <tr><td>16T(n/4) + n²</td><td>n²</td><td>equal</td><td>2</td><td>Θ(n² lg n)</td></tr>
+    <tr><td>2T(3n/4) + n &nbsp;(b = 4/3)</td><td>n<sup>log<sub>4/3</sub>2</sup> ≈ n<sup>2.41</sup></td><td>f smaller</td><td>1</td><td>Θ(n<sup>log<sub>4/3</sub>2</sup>)</td></tr>
+    <tr><td>2T(n/2) + lg n (HW1 Q4 heap build)</td><td>n</td><td>f smaller</td><td>1</td><td>Θ(n)</td></tr>
+    <tr><td>T(n/2) + 1 (binary search)</td><td>n⁰ = 1</td><td>equal</td><td>2</td><td>Θ(lg n)</td></tr>
+    <tr><td>T(n/2) + n</td><td>1</td><td>f larger</td><td>3</td><td>Θ(n)</td></tr>
+  </table></div>
+  <div class="box note"><span class="bt">How to tell if log<sub>b</sub> a is bigger or smaller than d</span>
+  <p>Ask "what power do I raise b to, to get a?" log₂ 7: 2² = 4 &lt; 7 &lt; 8 = 2³, so it's between 2 and 3, bigger than 2. log₂ 3: between 1 and 2. For T(n) = 3T(2n/3) + 1, rewrite as b = 3/2, and (3/2)² = 2.25 &lt; 3 &lt; 3.375 = (3/2)³, so log<sub>3/2</sub>3 is between 2 and 3.</p></div>
+
+  <div class="check"><div class="lab">Learning check 3.3</div>
+    <div class="mcq" data-a="a"><p>T(n) = 8T(n/2) + n². Solve it.</p>
+      <ol><li>Θ(n³)</li><li>Θ(n² lg n)</li><li>Θ(n²)</li><li>Master Theorem doesn't apply</li></ol>
+      <div class="ex">n<sup>log₂8</sup> = n³, which is polynomially bigger than n². Case 1 → Θ(n³).</div></div>
+    <div class="mcq" data-a="d"><p>T(n) = 4T(n/2) + n² lg n. What happens with the basic Master Theorem?</p>
+      <ol><li>Case 1, Θ(n²)</li><li>Case 2, Θ(n² lg n)</li><li>Case 3, Θ(n² lg n)</li><li>No case applies: they differ only by lg n</li></ol>
+      <div class="ex">n<sup>log₂4</sup> = n², and f = n² lg n is larger, but only by lg n, not by n<sup>ε</sup>. That's the gap. (A recursion tree gives Θ(n² lg² n).)</div></div>
+    <div class="mcq" data-a="b"><p>T(n) = 2T(n/2) + √n. Solve it.</p>
+      <ol><li>Θ(√n lg n)</li><li>Θ(n)</li><li>Θ(√n)</li><li>Θ(n lg n)</li></ol>
+      <div class="ex">n<sup>1</sup> vs n<sup>0.5</sup>: f is polynomially smaller → Case 1 → Θ(n).</div></div>
+  </div>
+
+  <div class="prac"><div class="lab">Practice (exam style)</div>
+  <p class="q">1. Solve T(n) = 9T(n/3) + n with the Master Theorem. Show the full write-up.</p>
+  <details class="sol"><summary>Show solution</summary><p>a = 9, b = 3, f(n) = n. n<sup>log₃9</sup> = n². f(n) = n = O(n<sup>2−ε</sup>) with ε = 1, so f is polynomially smaller. Case 1: <b>T(n) = Θ(n²)</b>.</p></details>
+  <p class="q">2. Use a recursion tree to solve T(n) = 3T(n/4) + n². Give all rows of the recipe table.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>Level i: 3<sup>i</sup> subproblems, size n/4<sup>i</sup>, work (n/4<sup>i</sup>)² = n²/16<sup>i</sup> each, level total n²(3/16)<sup>i</sup>. Levels: log₄ n. Sum: n² Σ(3/16)<sup>i</sup> is geometric with ratio &lt; 1, so the sum is ≤ n²·16/13. <b>Θ(n²)</b>, root-dominated. (Check with the Master Theorem: n<sup>log₄3</sup> ≈ n<sup>0.79</sup> &lt; n², Case 3. Regularity: 3(n/4)² = (3/16)n² ≤ c·n² with c = 3/16 &lt; 1 ✓.)</p></details>
+  <p class="q">3. Solve T(n) = T(n−2) + n² (assume T(0) = T(1) = 1).</p>
+  <details class="sol"><summary>Show solution</summary><p>Subtract form, so use a chain: n² + (n−2)² + (n−4)² + … ≈ half of Σk² = Θ(n³). <b>Θ(n³)</b>.</p></details>
+  <p class="q">4. Solve T(n) = 2T(n/4) + √n.</p>
+  <details class="sol"><summary>Show solution</summary><p>n<sup>log₄2</sup> = n<sup>1/2</sup> = f(n). Case 2: <b>Θ(√n lg n)</b>.</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b3"> I've finished this block</label>
+</section>
+<section class="block" id="b4">
+  <div class="bhead"><span class="bnum">Block 4</span><h2>Divide &amp; conquer algorithms</h2>
+    <span class="pill w">~13% of exam</span><span class="pill e1">Exam 1 review</span><span class="pill fps">Final practice set: DC_AG pp.2–4</span><span class="stars">★★★</span></div>
+  <p class="builds"><b>Builds on:</b> Block 2 (induction for correctness) and Block 3 (solving the recurrence). <b>Used by:</b> Block 5. DP is "divide &amp; conquer where the subproblems overlap."</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">4.1 The pattern, and how to write it up</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>Split a big problem into smaller copies of <i>the same</i> problem, solve them recursively, then glue the answers together. The speed comes from the glue being cheap and the subproblems being much smaller.</p></div>
+  <div class="box tmpl"><span class="bt">The professor's D&amp;C answer template</span>
+  <ol>
+    <li><b>Base case:</b> what happens on tiny input, and why it's correct.</li>
+    <li><b>Divide:</b> how you split (and what it costs).</li>
+    <li><b>Conquer:</b> the recursive calls, with their sizes.</li>
+    <li><b>Combine:</b> how you build the answer (and what it costs).</li>
+    <li><b>Correctness:</b> "Assume for induction the recursive calls return correct answers on their smaller inputs. Then the combine step is correct because…"</li>
+    <li><b>Running time:</b> write T(n) = (recursive calls) + (divide + combine cost), then solve it with Block 3.</li>
+  </ol></div>
+  <div class="box exam"><span class="bt">How it's tested (Exam 1 review notes)</span>
+  <p>"Could ask you to design an algorithm, could ask you to do analysis with a given algorithm, could ask you to do both." The DC_AG practice set gives five pseudocode procedures. Expect one of them, or something like them: write the recurrence, solve it, argue correctness.</p></div>
+
+  <h3>4.2 The algorithms from class</h3>
+
+  <h4>Merge sort</h4>
+  <p>Split the array into halves, sort each half recursively, then <b>merge</b> the two sorted lists in linear time by repeatedly taking the smaller front element. T(n) = 2T(n/2) + O(n) = <b>Θ(n lg n)</b>.</p>
+
+  <h4>Maximum subarray sum</h4>
+  <p><b>Problem:</b> given integers, find the contiguous block with the largest sum. You can't skip elements.</p>
+  <p><b>Idea:</b> any subarray lies entirely in the left half, entirely in the right half, or <b>crosses the middle</b>. Solve the left and right halves recursively. For the crossing case, compute partial sums going outward from the middle on each side, and add the best left one to the best right one.</p>
+  <p>Worked example (Exam 1 notes): <code>[3, −1, 8, −9, 6 | −1, 4, −3, 5, −10]</code></p>
+  <div class="tw"><table class="t c">
+    <tr><th>Left side, going left from the middle</th><td>6</td><td>6−9 = −3</td><td>−3+8 = 5</td><td>5−1 = 4</td><td class="hl">4+3 = 7</td></tr>
+    <tr><th>Right side, going right from the middle</th><td>−1</td><td>3</td><td>0</td><td class="hl">5</td><td>−5</td></tr>
+  </table></div>
+  <p>Best crossing sum = 7 + 5 = <b>12</b>. The best left-only subarray is [3,−1,8] = 10 and the best right-only is [4,−3,5] = 6, so the answer is 12. <b>Correctness:</b> every subarray falls in one of the three categories, and we take the best of the three. <b>Time:</b> T(n) = 2T(n/2) + O(n) = Θ(n lg n).</p>
+
+  <h4>Karatsuba multiplication (n-bit integers)</h4>
+  <p>Split A = A<sub>H</sub>·2<sup>n/2</sup> + A<sub>L</sub> and B = B<sub>H</sub>·2<sup>n/2</sup> + B<sub>L</sub>. Then</p>
+  <span class="eq">AB = A<sub>H</sub>B<sub>H</sub>·2<sup>n</sup> + (A<sub>H</sub>B<sub>L</sub> + A<sub>L</sub>B<sub>H</sub>)·2<sup>n/2</sup> + A<sub>L</sub>B<sub>L</sub></span>
+  <p>The naive way uses <b>4</b> half-size products: 4T(n/2) + n = Θ(n²), no better than grade-school. The trick: A<sub>H</sub>B<sub>L</sub> + A<sub>L</sub>B<sub>H</sub> = (A<sub>H</sub>+A<sub>L</sub>)(B<sub>H</sub>+B<sub>L</sub>) − A<sub>H</sub>B<sub>H</sub> − A<sub>L</sub>B<sub>L</sub>. Now only <b>3</b> products are needed. Shifts and additions are O(n), so T(n) = 3T(n/2) + n = <b>Θ(n<sup>log₂3</sup>) ≈ n<sup>1.585</sup></b>.</p>
+
+  <h4>Worst-case linear-time selection (median of medians)</h4>
+  <p><b>Problem:</b> find the element of rank r (the r-th smallest) in an unsorted list.</p>
+  <pre>Select(list, r):
+  split into groups of 5; find each group's median          O(n)
+  m ← Select(medians, middle rank)                           T(n/5)
+  partition the list around m; let k = rank of m            O(n)
+  if k = r: return m
+  if r &lt; k: return Select(left part, r)                      ≤ T(7n/10)
+  else:     return Select(right part, r − k)                 ≤ T(7n/10)</pre>
+  <p><b>Why 7n/10?</b> Half of the n/5 medians are ≥ m, and each of those has 2 more elements in its group that are ≥ it. That's at least 3·(n/10) = 3n/10 elements ≥ m, so the left part has at most 7n/10. The same argument works for the right side. T(n) = T(n/5) + T(7n/10) + n = <b>O(n)</b> (Example C in Block 3).</p>
+
+  <h4>Closest pair of points (Exam 1 review)</h4>
+  <p>Split the points by x-coordinate. Recursively find the closest pair on each side, and let δ be the smaller of the two distances. Then look at points within δ of the dividing line, sorted by y. Each one only needs to be compared with the next 7 points in that order. Sorting inside every call gives T(n) = 2T(n/2) + n lg n = Θ(n lg² n). Pre-sorting once gives T(n) = 2T(n/2) + n = <b>Θ(n lg n)</b>.</p>
+
+  <h4>Majority element (HW3 Q3)</h4>
+  <p>The majority element appears more than n/2 times. Split in half and find each half's majority (if any). If x is a majority of the whole list, it must be a majority of at least one half, by the pigeonhole principle. So count the occurrences of each of the (at most 2) candidates in O(n). T(n) = 2T(n/2) + n = Θ(n lg n).</p>
+
+  <div class="check"><div class="lab">Learning check 4.2</div>
+    <div class="mcq" data-a="c"><p>Why is Karatsuba faster than the obvious split-in-half multiplication?</p>
+      <ol><li>It splits into 3 parts instead of 2</li><li>Its combine step is O(1)</li><li>It needs only 3 recursive multiplications instead of 4</li><li>It avoids recursion</li></ol>
+      <div class="ex">3T(n/2)+n = Θ(n<sup>1.585</sup>) vs 4T(n/2)+n = Θ(n²). The number of subproblems, a, is what changed.</div></div>
+    <div class="mcq" data-a="a"><p>In median of medians, why do we use groups of 5?</p>
+      <ol><li>It guarantees each recursive part has at most about 7n/10 elements, so n/5 + 7n/10 &lt; n</li><li>5 is the smallest odd number</li><li>It makes the partition step O(1)</li><li>It makes the first recursive call size n/2</li></ol>
+      <div class="ex">The key fact is that 1/5 + 7/10 = 9/10 &lt; 1, so each recursion level shrinks geometrically and the total is linear.</div></div>
+  </div>
+
+  <h3>4.3 Final practice set: DC_AG_probs <span class="pill fps">Final practice set</span></h3>
+  <p>These are the professor's own practice problems for the final. For each one: <b>(a)</b> write the recurrence, <b>(b)</b> solve it, <b>(c)</b> argue correctness. Try each one before opening the solution.</p>
+
+  <div class="prac"><div class="lab">DC_AG #1: recursive sort</div>
+  <pre>Sort(A):
+  if |A| ≤ 1: nothing to do
+  else: find max of A; swap it with the last element; Sort(A without its last element)</pre>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>Recurrence:</b> finding the max is O(n), the swap is O(1), and there is one recursive call of size n−1, so <b>T(n) = T(n−1) + n</b>.</p>
+  <p><b>Solve:</b> this isn't Master form (subtract, not divide). Unrolling gives n + (n−1) + … + 1 = <b>Θ(n²)</b>.</p>
+  <p><b>Correctness</b> (induction on n): base case |A| ≤ 1 is already sorted. Otherwise the maximum is now in the last position, which is where it belongs in sorted order. By the IH, the recursive call sorts the first n−1 elements. Everything there is ≤ the max, so the whole array is sorted.</p></details></div>
+
+  <div class="prac"><div class="lab">DC_AG #2: fast exponent (n a power of 2)</div>
+  <pre>Exponent(b, n):
+  if n = 1: return b
+  x ← Exponent(b, n/2); return x · x</pre>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>Recurrence:</b> one call of size n/2, plus O(1) multiplication (treating multiplication as constant time): <b>T(n) = T(n/2) + 1</b>.</p>
+  <p><b>Solve:</b> a = 1, b = 2, so n<sup>log₂1</sup> = n⁰ = 1 = Θ(f(n)). Case 2: <b>Θ(lg n)</b>.</p>
+  <p><b>Correctness:</b> b¹ = b. By the IH x = b<sup>n/2</sup>, so x·x = b<sup>n/2 + n/2</sup> = bⁿ.</p>
+  <p><b>Common trap:</b> writing <code>return Exponent(b,n/2) · Exponent(b,n/2)</code> makes 2 calls: T(n) = 2T(n/2) + 1 = Θ(n). Storing x is what makes it logarithmic.</p></details></div>
+
+  <div class="prac"><div class="lab">DC_AG #3: missing number</div>
+  <p>A contains every integer in p…q except one. Partition A about the midpoint, count each side, and recurse on the side that is short one element.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>Typo note:</b> the PDF writes the midpoint as ⌊(p−q)/2⌋. Since p ≤ q, that's ≤ 0, which makes no sense. It should be <b>m = ⌊(p+q)/2⌋</b>.</p>
+  <p><b>Recurrence:</b> let n = q − p + 1. Partitioning and counting are O(n), and there's one recursive call on about half the range: <b>T(n) = T(n/2) + n</b>.</p>
+  <p><b>Solve:</b> n<sup>log₂1</sup> = 1, so f(n) = n is polynomially larger. Regularity: 1·f(n/2) = n/2 ≤ ½·n ✓. Case 3: <b>Θ(n)</b>. (Recursion tree: n + n/2 + n/4 + … ≤ 2n.)</p>
+  <p><b>Correctness:</b> the range p…m should contain m − p + 1 values. If the left partition has fewer than that, the missing number is in p…m. Otherwise it's in m+1…q. Each half is a smaller instance with exactly one missing number, so the IH applies. Base case p = q: the range has one value, and it's missing, so return p.</p></details></div>
+
+  <div class="prac"><div class="lab">DC_AG #4: Strassen's matrix multiplication</div>
+  <p>Split each n×n matrix into four n/2 × n/2 quadrants. Compute 10 sums/differences S₁…S₁₀, then 7 products P₁…P₇ (each a recursive multiplication), then combine with additions into C's quadrants.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>Recurrence:</b> 7 recursive multiplications of n/2 × n/2 matrices. Each matrix addition touches (n/2)² entries, and there are a constant number of them (10 + 8), so the extra work is Θ(n²). <b>T(n) = 7T(n/2) + n²</b>.</p>
+  <p><b>Solve:</b> n<sup>log₂7</sup> ≈ n<sup>2.807</sup>, and n² is polynomially smaller. Case 1: <b>Θ(n<sup>log₂7</sup>)</b>, which beats the naive Θ(n³) (and the naive split, 8T(n/2) + n² = Θ(n³)).</p>
+  <p><b>Correctness:</b> you'd verify algebraically that each C quadrant equals the block product, e.g. C₁,₂ = P₁ + P₂ = A₁₁(B₁₂−B₂₂) + (A₁₁+A₁₂)B₂₂ = A₁₁B₁₂ + A₁₂B₂₂ ✓. The recursive products are correct by the IH. An exam would most likely only ask for the recurrence and the runtime.</p></details></div>
+
+  <div class="prac"><div class="lab">DC_AG #5: upper hull</div>
+  <p>Points are sorted by x. Split into left and right halves, recursively find each half's upper hull, then walk a pointer p left on the left hull and q right on the right hull until segment pq is the "upper tangent." Return the left hull up to p, then the right hull from q.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>Recurrence:</b> two calls of size n/2. The tangent walk moves each pointer monotonically, at most once per vertex, so it's O(n); stitching the lists is O(n). <b>T(n) = 2T(n/2) + n</b>.</p>
+  <p><b>Solve:</b> n<sup>log₂2</sup> = n = f(n). Case 2: <b>Θ(n lg n)</b>. If the points aren't pre-sorted, sorting adds O(n lg n) once, which doesn't change the total.</p>
+  <p><b>Correctness:</b> by the IH both sub-hulls are correct. The upper hull of the union consists of a prefix of the left hull, one bridging segment (the upper tangent), and a suffix of the right hull. The walk stops exactly when neither endpoint can move without making a non-convex turn, which is what defines the tangent.</p></details></div>
+
+  <h3>4.4 Design practice</h3>
+  <div class="prac"><div class="lab">Practice (exam style: design + analyze)</div>
+  <p class="q">1. An <i>inversion</i> in array A is a pair i &lt; j with A[i] &gt; A[j]. Design an O(n lg n) divide &amp; conquer algorithm that counts inversions. Give the recurrence and argue correctness.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>Modify merge sort so it returns (sorted array, count). Split in half and recursively get (L, c<sub>L</sub>) and (R, c<sub>R</sub>). While merging, whenever we take an element from R while k elements remain in L, add k: each of those k elements is larger and comes earlier. Return c<sub>L</sub> + c<sub>R</sub> + c<sub>cross</sub>.</p>
+  <p><b>Correctness:</b> every inversion has both indices in the left half (counted by the IH), both in the right (IH), or one in each. A cross pair is counted exactly once, at the moment the right element is placed. <b>Time:</b> T(n) = 2T(n/2) + n = Θ(n lg n).</p></details>
+  <p class="q">2. HW2 Q3: given n integers, find a degree-n polynomial with exactly those roots, assuming two degree-d polynomials can be multiplied in Θ(d lg d). Give the recurrence and solve it.</p>
+  <details class="sol"><summary>Show solution</summary><p>Base case: one root r gives (x − r). Otherwise split the roots in half, build each half's polynomial recursively, and multiply them. <b>T(n) = 2T(n/2) + n lg n = Θ(n lg² n)</b>. This is in the Master Theorem's gap, so use the recursion tree from Block 3 Example F. Correct because a root of either factor is a root of the product.</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b4"> I've finished this block</label>
+</section>
+<section class="block" id="b5">
+  <div class="bhead"><span class="bnum">Block 5</span><h2>Dynamic programming</h2>
+    <span class="pill w">~25% of exam (largest topic)</span><span class="pill e1">Exam 1 review</span><span class="pill fps">Final practice set: DP_probs</span><span class="stars">★★★</span></div>
+  <p class="builds"><b>Builds on:</b> Block 4 (recursive thinking) and Block 1 (runtime notation). <b>Used by:</b> Block 6 (greedy is "DP where one choice is provably enough"), Block 8 (Floyd–Warshall is a DP), Block 10 (longest path in a DAG is a DP).</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">5.1 What dynamic programming is</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>Some recursive solutions solve <b>the same subproblem over and over</b>. Cutting a rod of length 6 tries "cut 1, then solve 5" and "cut 2, then solve 4," and solving 5 <i>also</i> solves 4. The plain recursion tree explodes exponentially. DP's fix: <b>solve each distinct subproblem once and store the answer in a table</b>. The running time becomes (number of distinct subproblems) × (work per subproblem).</p></div>
+  <div class="box def"><span class="bt">Vocabulary</span>
+  <ul>
+    <li><b>Optimal substructure:</b> an optimal solution is built from optimal solutions to smaller subproblems.</li>
+    <li><b>Overlapping subproblems:</b> the same subproblems recur many times. This is what makes DP beat plain D&amp;C.</li>
+    <li><b>Memoization (top-down):</b> recursion plus a lookup table. <b>Bottom-up:</b> fill the table from the smallest subproblems up.</li>
+    <li><b>Recurrence (DP sense):</b> an equation for the <i>value</i> of a subproblem in terms of smaller ones. <b>This is not the running time.</b> DP_probs says so explicitly.</li>
+  </ul></div>
+  <div class="box tmpl"><span class="bt">The professor's DP answer format (memorize this)</span>
+  <ol>
+    <li><b>Define the subproblem in words:</b> "Let X[i, j] be the [best value] for [which part of the input]."</li>
+    <li><b>Recurrence with an equals sign</b> and cases: X[i, j] = max/min{ … }.</li>
+    <li><b>Base cases.</b></li>
+    <li><b>Justify each case</b> in one sentence: "Either we take item i or we don't; if we take it…"</li>
+    <li><b>Running time</b> = (# unique subproblems) × (time per subproblem), and say what each factor is.</li>
+  </ol>
+  <p>The fastest way to find the recurrence: <b>think about the last (or first) decision</b>. "What's the last piece cut?" "Is item i in the knapsack or not?" "Do the last characters match?" "Which multiplication happens last?"</p></div>
+
+  <h3>5.2 Rod cutting <span class="pill e1">Exam 1</span></h3>
+  <p><b>Problem:</b> a rod of length n, where a piece of length k sells for V<sub>k</sub>. Cut it to maximize total value.</p>
+  <p><b>Subproblem:</b> Rod[n] = best value from a rod of length n. <b>Last decision:</b> the length k of the first piece (1 ≤ k ≤ n).</p>
+  <span class="eq">Rod[0] = 0 &nbsp;&nbsp;·&nbsp;&nbsp; Rod[n] = max<sub>1≤k≤n</sub> { V<sub>k</sub> + Rod[n − k] }</span>
+  <p>Example from class: V = (3, 7, 9, 10, 12, 17) for lengths 1–6.</p>
+  <div class="tw"><table class="t c">
+    <tr><th>n</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Rod[n]</th><td>0</td><td>3</td><td>7</td><td>10</td><td>14</td><td>17</td><td class="hl">21</td></tr>
+    <tr><th>best first cut</th><td>–</td><td>1</td><td>2</td><td>1 or 2</td><td>2</td><td>1 or 2</td><td>2</td></tr>
+  </table></div>
+  <p>Rod[6] = max{3+17, <b>7+14</b>, 9+10, 10+7, 12+3, 17+0} = 21, which is three pieces of length 2. <b>Running time:</b> n unique subproblems × O(n) each (a max over n choices) = <b>O(n²)</b>.</p>
+
+  <h3>5.3 0-1 knapsack <span class="pill e1">Exam 1</span></h3>
+  <p><b>Problem:</b> n items, where item i has weight w<sub>i</sub> and value v<sub>i</sub>, and a capacity W<sub>max</sub>. Choose a subset with total weight ≤ W<sub>max</sub> and maximum value. Each item is taken whole or not at all.</p>
+  <p><b>Subproblem:</b> Kn[i, w] = the most value using only items 1…i with capacity w. <b>Decision:</b> take item i or not.</p>
+  <span class="eq">Kn[0, w] = 0 &nbsp;&nbsp;·&nbsp;&nbsp; Kn[i, w] = Kn[i−1, w] if w &lt; w<sub>i</sub> &nbsp;&nbsp;·&nbsp;&nbsp; otherwise Kn[i, w] = max{ Kn[i−1, w], v<sub>i</sub> + Kn[i−1, w − w<sub>i</sub>] }</span>
+  <p>Example: items (w, v) = (1,1), (3,4), (4,5), (5,7); W<sub>max</sub> = 7.</p>
+  <div class="tw"><table class="t c">
+    <tr><th>i \ w</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+    <tr><th>0 (none)</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>1 (1,1)</th><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>2 (3,4)</th><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+    <tr><th>3 (4,5)</th><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>6</td><td>6</td><td>9</td></tr>
+    <tr><th>4 (5,7)</th><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>7</td><td>8</td><td class="hl">9</td></tr>
+  </table></div>
+  <p>Kn[3,7] = max{Kn[2,7] = 5, 5 + Kn[2,3] = 9} = 9, from items 2 + 3 (weight 7). Kn[4,7] = max{9, 7 + Kn[3,2] = 8} = 9. <b>Running time:</b> n·W<sub>max</sub> subproblems × O(1) = <b>O(n·W<sub>max</sub>)</b>.</p>
+  <div class="box trap"><span class="bt">Trap</span><p>O(n·W<sub>max</sub>) is called <i>pseudo-polynomial</i>. It depends on the <i>value</i> of W<sub>max</sub>, not the number of bits used to write it down.</p></div>
+
+  <h3>5.4 Longest common subsequence (LCS) <span class="pill e1">Exam 1</span></h3>
+  <p><b>Subsequence:</b> keep some elements in order, possibly skipping some (unlike a subarray, which can't skip). <b>Problem:</b> the longest sequence that is a subsequence of both a<sub>1..m</sub> and b<sub>1..n</sub>.</p>
+  <p><b>Subproblem:</b> LCS[i, j] = length of the LCS of the prefixes a<sub>1..i</sub> and b<sub>1..j</sub>. <b>Decision:</b> do the last elements match?</p>
+  <span class="eq">LCS[i, 0] = LCS[0, j] = 0 &nbsp;·&nbsp; LCS[i, j] = 1 + LCS[i−1, j−1] if a<sub>i</sub> = b<sub>j</sub> &nbsp;·&nbsp; else max{ LCS[i−1, j], LCS[i, j−1] }</span>
+  <p><b>Why:</b> if the last elements match, they can end the LCS together. If they differ, at least one of them isn't the last element of the LCS, so drop one or the other and take the better result.</p>
+  <p>Class example: a = 2,1,2,0,0,1 (rows) and b = 1,0,2,1,0,2 (columns). Highlighted cells are the matches used in the reconstruction.</p>
+  <div class="tw"><table class="t c">
+    <tr><th>a \ b</th><th></th><th>1</th><th>0</th><th>2</th><th>1</th><th>0</th><th>2</th></tr>
+    <tr><th></th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>2</th><td>0</td><td>0</td><td>0</td><td class="hl">1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>1</th><td>0</td><td>1</td><td>1</td><td>1</td><td class="hl">2</td><td>2</td><td>2</td></tr>
+    <tr><th>2</th><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td class="hl">3</td></tr>
+    <tr><th>0</th><td>0</td><td>1</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
+    <tr><th>0</th><td>0</td><td>1</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
+    <tr><th>1</th><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td><td class="hl2">3</td></tr>
+  </table></div>
+  <p><b>Answer:</b> length 3. <b>Reconstruction:</b> start at the bottom-right. If the elements match, record the element and move diagonally. Otherwise move toward whichever neighbor (up or left) has the larger value. The path here gives <b>2, 1, 2</b>. <b>Running time:</b> mn subproblems × O(1) = <b>O(mn)</b>.</p>
+
+  <h3>5.5 Matrix chain multiplication <span class="pill e1">Exam 1</span></h3>
+  <p>Multiplying a p×q matrix by a q×r matrix costs <b>pqr</b> (pr entries, q multiplications each). Matrix multiplication is associative, so the parenthesization doesn't change the result, but it changes the cost a lot. Class example with dimensions 10×100, 100×20, 20×10: (M₁M₂)M₃ costs 20000 + 2000 = <b>22000</b>, while M₁(M₂M₃) costs 20000 + 10000 = <b>30000</b>.</p>
+  <p><b>Subproblem:</b> MCM[i, j] = the minimum cost to multiply the matrices whose dimensions are p<sub>i</sub>, …, p<sub>j</sub>. <b>Decision:</b> the shared dimension p<sub>k</sub> of the <i>last</i> multiplication.</p>
+  <span class="eq">MCM[i, i+1] = 0 &nbsp;·&nbsp; MCM[i, j] = min<sub>i&lt;k&lt;j</sub> { MCM[i, k] + MCM[k, j] + p<sub>i</sub>p<sub>k</sub>p<sub>j</sub> }</span>
+  <p>Example: p = (5, 10, 3, 12, 5), i.e. four matrices 5×10, 10×3, 3×12, 12×5. Fill the table diagonal by diagonal (by chain length):</p>
+  <div class="tw"><table class="t c">
+    <tr><th>MCM[i,j]</th><th>j=1</th><th>j=2</th><th>j=3</th><th>j=4</th></tr>
+    <tr><th>i=0</th><td>0</td><td>150</td><td>330</td><td class="hl">405</td></tr>
+    <tr><th>i=1</th><td></td><td>0</td><td>360</td><td>330</td></tr>
+    <tr><th>i=2</th><td></td><td></td><td>0</td><td>180</td></tr>
+    <tr><th>i=3</th><td></td><td></td><td></td><td>0</td></tr>
+  </table></div>
+  <p>MCM[0,4] = min{ k=1: 0 + 330 + 5·10·5 = 580; <b>k=2: 150 + 180 + 5·3·5 = 405</b>; k=3: 330 + 0 + 5·12·5 = 630 } = 405, so (M₁M₂)(M₃M₄). <b>Running time:</b> O(n²) subproblems × O(n) choices of k = <b>O(n³)</b>. <i>(The Exam 1 notes say "overall O(n)"; that's the per-subproblem time.)</i></p>
+
+  <div class="check"><div class="lab">Learning check 5.1–5.5</div>
+    <div class="mcq" data-a="d"><p>A DP has a table indexed by (i, j) with 1 ≤ i ≤ n and 1 ≤ j ≤ m, and each entry takes a max over 3 values. What's the running time?</p>
+      <ol><li>O(n + m)</li><li>O(3nm²)</li><li>O(n²m²)</li><li>O(nm)</li></ol>
+      <div class="ex">nm subproblems × O(1) each (3 is a constant) = O(nm).</div></div>
+    <div class="mcq" data-a="b"><p>In LCS, if a<sub>i</sub> ≠ b<sub>j</sub>, why do we take max{LCS[i−1, j], LCS[i, j−1]}?</p>
+      <ol><li>Because the LCS must use a<sub>i</sub></li><li>Because the two different last elements can't both be the final element of a common subsequence, so one of them can be dropped</li><li>To make the runtime O(mn)</li><li>Because LCS[i−1, j−1] is always 0</li></ol>
+      <div class="ex">A common subsequence can't end with two different symbols, so drop a<sub>i</sub> or drop b<sub>j</sub>. We don't know which helps, so try both.</div></div>
+    <div class="mcq" data-a="a"><p>Matrix chain with n matrices: how many unique subproblems are there?</p>
+      <ol><li>O(n²): one per (start, end) pair</li><li>O(n)</li><li>O(n³)</li><li>O(2ⁿ)</li></ol>
+      <div class="ex">A subproblem is a contiguous block of matrices, identified by its first and last index, so there are O(n²). The extra factor of n in the runtime comes from the min over k.</div></div>
+  </div>
+
+  <h3>5.6 Coin change &amp; grid paths <span class="pill e1">HW3 / HW4</span></h3>
+  <p><b>Coin change (HW3 Q1):</b> fewest coins from denominations d₁…d<sub>m</sub> (including a 1-cent coin) that make n cents.</p>
+  <span class="eq">CC[0] = 0 &nbsp;·&nbsp; CC[i] = min<sub>k : d<sub>k</sub> ≤ i</sub> { 1 + CC[i − d<sub>k</sub>] }</span>
+  <p>Denominations {1, 4, 5}, n = 8:</p>
+  <div class="tw"><table class="t c"><tr><th>i</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+  <tr><th>CC[i]</th><td>0</td><td>1</td><td>2</td><td>3</td><td>1</td><td>1</td><td>2</td><td>3</td><td class="hl">2</td></tr></table></div>
+  <p>CC[8] = 2 (4 + 4). Greedy "largest coin first" gives 5+1+1+1 = 4 coins, which is <b>wrong</b>. That's why this needs DP. Running time: n subproblems × O(m) = <b>O(mn)</b>.</p>
+  <p><b>Grid path (HW3 Q2 / HW4 Q4):</b> start anywhere in row 1. Each step moves down to the same column, or one column left or right. Maximize the sum. P[i, j] = best sum of a path ending at row i, column j.</p>
+  <span class="eq">P[1, j] = M[1, j] &nbsp;·&nbsp; P[i, j] = M[i, j] + max{ P[i−1, j−1], P[i−1, j], P[i−1, j+1] } (skip out-of-bounds) &nbsp;·&nbsp; answer = max<sub>j</sub> P[m, j]</span>
+  <div class="two">
+    <div class="tw"><table class="t c"><caption style="font-size:.85rem">Grid M</caption>
+      <tr><td>3</td><td>1</td><td>4</td><td>1</td></tr><tr><td>5</td><td>9</td><td>2</td><td>6</td></tr><tr><td>5</td><td>3</td><td>5</td><td>8</td></tr></table></div>
+    <div class="tw"><table class="t c"><caption style="font-size:.85rem">Table P</caption>
+      <tr><td>3</td><td>1</td><td class="hl">4</td><td>1</td></tr><tr><td>8</td><td class="hl">13</td><td>6</td><td>10</td></tr><tr><td class="hl">18</td><td>16</td><td>18</td><td>18</td></tr></table></div>
+  </div>
+  <p>Best = 18 (e.g. 4 → 9 → 5). mn subproblems × O(1) = <b>O(mn)</b>.</p>
+
+  <h3>5.7 Final practice set: DP_probs <span class="pill fps">Final practice set</span></h3>
+
+  <h4>Edit distance (DP_probs #1)</h4>
+  <p>The question gives the solution <i>in English</i> and asks you to <b>(1)</b> write it as a mathematical recurrence with an equals sign, <b>(2)</b> add base cases, <b>(3)</b> find the running time. Moves: delete, insert, or change a character. Example: BRING → BONGO takes 3 moves.</p>
+  <div class="prac"><div class="lab">Try it first</div>
+  <p class="q">Translate the English solution into a recurrence ED[i, j] for transforming a<sub>1..i</sub> into b<sub>1..j</sub>, add base cases, and give the runtime.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>Let <b>ED[i, j]</b> be the fewest moves to transform the first i characters of a into the first j characters of b.</p>
+  <span class="eq">ED[i, j] = min{ ED[i−1, j] + 1, &nbsp; ED[i, j−1] + 1, &nbsp; ED[i−1, j−1] + (0 if a<sub>i</sub> = b<sub>j</sub>, else 1) }</span>
+  <p>Line by line: "first string without its last character into the second" = ED[i−1, j] + 1 (<b>delete</b> a<sub>i</sub>). "First string into the second without its last character" = ED[i, j−1] + 1 (transform, then <b>insert</b> b<sub>j</sub>). The third case is a <b>change</b>, or free if the last characters already match.</p>
+  <p><b>Base cases:</b> ED[i, 0] = i (delete all i characters) and ED[0, j] = j (insert all j characters).</p>
+  <p><b>Running time:</b> (m+1)(n+1) subproblems × O(1) (a min of 3) = <b>O(mn)</b>.</p>
+  <p>Table for BRING (rows) → BONGO (columns):</p>
+  <div class="tw"><table class="t c">
+    <tr><th></th><th>∅</th><th>B</th><th>O</th><th>N</th><th>G</th><th>O</th></tr>
+    <tr><th>∅</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    <tr><th>B</th><td>1</td><td class="hl">0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th>R</th><td>2</td><td>1</td><td class="hl">1</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th>I</th><td>3</td><td>2</td><td class="hl">2</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th>N</th><td>4</td><td>3</td><td>3</td><td class="hl">2</td><td>3</td><td>4</td></tr>
+    <tr><th>G</th><td>5</td><td>4</td><td>4</td><td>3</td><td class="hl">2</td><td class="hl">3</td></tr>
+  </table></div>
+  <p>ED[5,5] = 3 ✓. The highlighted path: match B, change R→O, delete I, match N, match G, insert O.</p>
+  </details></div>
+
+  <h4>Longest palindromic subsequence (DP_probs #2)</h4>
+  <p>A <b>palindrome</b> reads the same forwards and backwards. Find the longest palindromic <i>subsequence</i> (skipping allowed). For ABBCADEDC the answer is 5 (CDEDC).</p>
+  <div class="prac"><div class="lab">Try it first (design question)</div>
+  <p class="q">Construct a DP solution as a recurrence with base cases, and analyze its running time.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>Let <b>LPS[i, j]</b> be the length of the longest palindromic subsequence of s<sub>i</sub> … s<sub>j</sub>. Decision: compare the two <i>end</i> characters.</p>
+  <span class="eq">LPS[i, j] = 2 + LPS[i+1, j−1] if s<sub>i</sub> = s<sub>j</sub> &nbsp;·&nbsp; otherwise max{ LPS[i+1, j], LPS[i, j−1] }</span>
+  <p><b>Base cases:</b> LPS[i, i] = 1 (one character is a palindrome) and LPS[i, i−1] = 0 (empty string). <b>Why:</b> if the ends match, they can wrap around the best palindrome of the inside. If they don't match, they can't both be used as the outer pair, so drop one end.</p>
+  <p><b>Answer:</b> LPS[1, n]. <b>Order:</b> fill by increasing length j − i. <b>Running time:</b> O(n²) subproblems (i ≤ j) × O(1) = <b>O(n²)</b>.</p>
+  <p>Table for s = A X B C B Y A (answer 5: ABCBA):</p>
+  <div class="tw"><table class="t c">
+    <tr><th>i \ j</th><th>A</th><th>X</th><th>B</th><th>C</th><th>B</th><th>Y</th><th>A</th></tr>
+    <tr><th>A</th><td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td class="hl">5</td></tr>
+    <tr><th>X</th><td></td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>3</td></tr>
+    <tr><th>B</th><td></td><td></td><td>1</td><td>1</td><td class="hl">3</td><td>3</td><td>3</td></tr>
+    <tr><th>C</th><td></td><td></td><td></td><td class="hl">1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>B</th><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>Y</th><td></td><td></td><td></td><td></td><td></td><td>1</td><td>1</td></tr>
+    <tr><th>A</th><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+  </table></div>
+  <p>The ends A…A match: 2 + LPS[X…Y] = 2 + 3 = 5.</p>
+  <p><i>Alternative:</i> LPS(s) = LCS(s, reverse(s)), which also gives O(n²).</p>
+  </details></div>
+
+  <h4>Longest path in a DAG (DP_probs #3)</h4>
+  <p>This combines DP with the <b>topological sort</b> from Block 9, so it's solved in full in <a href="#b10">Block 10</a>. Preview: LP[v] = max over edges (u,v) of LP[u] + w(u,v), computed in topological order, for O(V+E) total.</p>
+
+  <h4>Polygon triangulation (Exam 1 review)</h4>
+  <p>Cut a convex polygon with vertices 1…n into triangles using non-crossing diagonals, minimizing total cost. The hint from class: edge (i, j) must belong to some triangle (i, k, j). This has the same shape as matrix chain: T[i, j] = min<sub>i&lt;k&lt;j</sub>{ T[i,k] + T[k,j] + cost(i,k,j) }, T[i, i+1] = 0. That's O(n²) subproblems × O(n) = <b>O(n³)</b>.</p>
+
+  <div class="prac"><div class="lab">More practice (exam style)</div>
+  <p class="q">1. Rod cutting with prices V = (1, 5, 8, 9, 10, 17, 17, 20) for lengths 1–8. Fill in Rod[0..8].</p>
+  <details class="sol"><summary>Show solution</summary><p>Rod = 0, 1, 5, 8, 10, 13, 17, 18, <b>22</b>. Rod[8] = V₂ + Rod[6] = 5 + 17 = 22 (pieces 2 + 6).</p></details>
+  <p class="q">2. Matrix chain with p = (10, 30, 5, 60). What's the minimum cost and the parenthesization?</p>
+  <details class="sol"><summary>Show solution</summary><p>MCM[0,2] = 10·30·5 = 1500 and MCM[1,3] = 30·5·60 = 9000. MCM[0,3] = min{k=1: 0 + 9000 + 10·30·60 = 27000; k=2: 1500 + 0 + 10·5·60 = 4500} = <b>4500</b>, so (M₁M₂)M₃.</p></details>
+  <p class="q">3. Edit distance from CAT to CUTS: fill in the table.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <div class="tw"><table class="t c"><tr><th></th><th>∅</th><th>C</th><th>U</th><th>T</th><th>S</th></tr>
+  <tr><th>∅</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  <tr><th>C</th><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+  <tr><th>A</th><td>2</td><td>1</td><td>1</td><td>2</td><td>3</td></tr>
+  <tr><th>T</th><td>3</td><td>2</td><td>2</td><td>1</td><td class="hl">2</td></tr></table></div>
+  <p>Answer 2: change A→U, insert S.</p></details>
+  <p class="q">4. HW3 alternative coin change: write a recurrence CC[i, j] using only denominations d₁…d<sub>j</sub>, with base cases and runtime.</p>
+  <details class="sol"><summary>Show solution</summary><p>CC[i, j] = min{ CC[i, j−1] (don't use d<sub>j</sub>), 1 + CC[i − d<sub>j</sub>, j] (use d<sub>j</sub> at least once; only if d<sub>j</sub> ≤ i) }. Base cases: CC[0, j] = 0, and CC[i, 1] = i (only 1-cent coins). Runtime: mn subproblems × O(1) = O(mn). Note the second case stays at j, not j−1, because a coin can be reused. That's the difference from 0-1 knapsack.</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b5"> I've finished this block</label>
+</section>
+<section class="block" id="b6">
+  <div class="bhead"><span class="bnum">Block 6</span><h2>Greedy algorithms</h2>
+    <span class="pill w">~5% of exam</span><span class="pill e2">Exam 2 review</span><span class="stars">★</span></div>
+  <p class="builds"><b>Builds on:</b> Block 5 (a greedy algorithm is a DP where you can prove one choice is always safe) and Block 2 (induction). <b>Used by:</b> Block 7 (Kruskal and Prim are greedy) and Block 8 (Dijkstra is greedy). The <i>exchange argument</i> here is the same move used in the MST proofs.</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">6.1 The greedy idea, and why it needs proof</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>A greedy algorithm makes the choice that looks best <i>right now</i>, commits to it, and recurses on what's left, never reconsidering. It's fast and simple, but it's often wrong. You must <b>prove</b> it's optimal, or <b>disprove</b> it with a counterexample.</p></div>
+  <p>Greedy ideas from class that <b>fail</b> (good counterexample practice):</p>
+  <ul>
+    <li>Activity selection, "take the longest activity": one long activity can block two short ones.</li>
+    <li>Activity selection, "take the shortest": a short activity can overlap two that don't overlap each other.</li>
+    <li>Coin change {1,4,5} for 8 cents, "largest coin first": 4 coins instead of 2 (Block 5.6).</li>
+    <li>HW4 Q3, matrix chain "eliminate the largest dimension first": dimensions 1, 8, 10, 8. Greedy eliminates 10 first: 8·10·8 + 1·8·8 = 704. The other order costs 1·8·10 + 1·10·8 = 160.</li>
+  </ul>
+
+  <div class="box tmpl"><span class="bt">The professor's greedy proof template (two parts)</span>
+  <ol>
+    <li><b>Greedy choice property:</b> some optimal solution makes the same first choice as the greedy algorithm. <i>Method:</i> take any optimal solution OPT. If it doesn't make the greedy choice, <b>exchange</b> one of its elements for the greedy one and show the result is still feasible and no worse.</li>
+    <li><b>Optimal substructure:</b> the greedy choice combined with an optimal solution to the remaining subproblem is optimal. Use four solutions:
+      <ul><li><b>GRD</b> = the greedy algorithm's solution · <b>SUB</b> = what the recursive call returns</li>
+      <li><b>OPT</b> = an optimal solution that makes the greedy choice (it exists by part 1) · <b>OPT′</b> = OPT with that choice removed</li></ul>
+      Relate them: |GRD| = |SUB| + 1; |SUB| ≥ |OPT′| by the IH (OPT′ is a feasible solution to the subproblem); |OPT′| = |OPT| − 1. So |GRD| ≥ |OPT|, and since nothing beats optimal, |GRD| = |OPT|.</li>
+  </ol></div>
+
+  <h3>6.2 Activity selection (unweighted)</h3>
+  <p><b>Problem:</b> activities with start times s<sub>i</sub> and finish times f<sub>i</sub>. Choose as <b>many</b> non-overlapping activities as possible. The goal is the number of activities, not their total time.</p>
+  <p><b>Greedy:</b> take the activity that <b>finishes first</b>, remove everything that conflicts with it, and repeat. If the activities are sorted by finish time, this is one O(n) pass ("take it if it starts after the last one taken finishes"). Including the sort: <b>O(n lg n)</b>.</p>
+  <div class="tw"><table class="t c">
+    <tr><th>Activity</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr>
+    <tr><th>[start, finish)</th><td>[1,4)</td><td>[3,5)</td><td>[0,6)</td><td>[5,7)</td><td>[6,9)</td><td>[8,10)</td></tr>
+  </table></div>
+  <p>Sorted by finish: A(4), B(5), C(6), D(7), E(9), F(10). Take A; skip B and C (they start before 4); take D (starts at 5 ≥ 4); skip E (starts at 6 &lt; 7); take F (8 ≥ 7). Answer: <b>{A, D, F}</b>, 3 activities.</p>
+  <p><b>Greedy choice property:</b> let a be the first activity to finish, and let b be the first-finishing activity in some OPT. Swap b for a. Since f<sub>a</sub> ≤ f<sub>b</sub>, and every other activity in OPT starts after b finishes, none of them conflicts with a. Same size, so it's still optimal. <b>Optimal substructure:</b> use the GRD/SUB/OPT/OPT′ chain above.</p>
+  <p><b>DP version (Exam 2 notes):</b> sort by start time. Act[i] = max{1 + Act[j], Act[i+1]}, where j is the first activity starting after i finishes (found by binary search). That's O(n) subproblems × O(lg n) = O(n lg n). Greedy reaches the same answer more simply.</p>
+
+  <h3>6.3 Huffman codes (optimal prefix codes)</h3>
+  <div class="box def"><span class="bt">Vocabulary</span>
+  <ul>
+    <li><b>Prefix code:</b> no codeword is a prefix of another (so decoding is unambiguous). Bad example: a=0, b=10, c=100, where b is a prefix of c.</li>
+    <li>A prefix code can be drawn as a <b>full binary tree</b>: symbols sit at the leaves, left = 0, right = 1, and a symbol's codeword is the path from the root.</li>
+    <li><b>Cost</b> = Σ freq(c) × codeword length(c). Goal: minimize it.</li>
+  </ul></div>
+  <p><b>Algorithm:</b> take the two lowest frequencies x and y, merge them into one symbol with frequency x + y, and recursively find a code for the smaller set. Then split the merged symbol's codeword w into w0 (for x) and w1 (for y).</p>
+  <p>Class example: a:1, b:3, c:5, d:7, e:8.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Step</th><th>Merge</th><th>Remaining</th></tr>
+    <tr><td>1</td><td>a(1) + b(3) → ab(4)</td><td>ab:4, c:5, d:7, e:8</td></tr>
+    <tr><td>2</td><td>ab(4) + c(5) → abc(9)</td><td>d:7, e:8, abc:9</td></tr>
+    <tr><td>3</td><td>d(7) + e(8) → de(15)</td><td>abc:9, de:15</td></tr>
+    <tr><td>4</td><td>base case: 2 symbols</td><td>abc = 0, de = 1</td></tr>
+  </table></div>
+  <figure class="g">
+  <svg viewBox="0 0 440 230" width="440" height="230" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="13">
+    <g stroke="#5b6370" stroke-width="1.6">
+      <line x1="220" y1="30" x2="130" y2="85"/><line x1="220" y1="30" x2="320" y2="85"/>
+      <line x1="130" y1="85" x2="80" y2="145"/><line x1="130" y1="85" x2="180" y2="145"/>
+      <line x1="80" y1="145" x2="45" y2="200"/><line x1="80" y1="145" x2="115" y2="200"/>
+      <line x1="320" y1="85" x2="280" y2="145"/><line x1="320" y1="85" x2="360" y2="145"/>
+    </g>
+    <g fill="#0f6e6e" font-weight="700" font-size="12">
+      <text x="165" y="52">0</text><text x="275" y="52">1</text><text x="96" y="114">0</text><text x="160" y="114">1</text>
+      <text x="52" y="176">0</text><text x="103" y="176">1</text><text x="290" y="114">0</text><text x="345" y="114">1</text>
+    </g>
+    <g text-anchor="middle">
+      <circle cx="220" cy="30" r="17" fill="#fff" stroke="#1f2328" stroke-width="1.6"/><text x="220" y="35">24</text>
+      <circle cx="130" cy="85" r="17" fill="#fff" stroke="#1f2328" stroke-width="1.6"/><text x="130" y="90">9</text>
+      <circle cx="320" cy="85" r="17" fill="#fff" stroke="#1f2328" stroke-width="1.6"/><text x="320" y="90">15</text>
+      <circle cx="80" cy="145" r="17" fill="#fff" stroke="#1f2328" stroke-width="1.6"/><text x="80" y="150">4</text>
+      <rect x="160" y="130" width="40" height="30" rx="6" fill="#e3f1f0" stroke="#0f6e6e"/><text x="180" y="150">c:5</text>
+      <rect x="260" y="130" width="40" height="30" rx="6" fill="#e3f1f0" stroke="#0f6e6e"/><text x="280" y="150">d:7</text>
+      <rect x="340" y="130" width="40" height="30" rx="6" fill="#e3f1f0" stroke="#0f6e6e"/><text x="360" y="150">e:8</text>
+      <rect x="25" y="190" width="40" height="30" rx="6" fill="#e3f1f0" stroke="#0f6e6e"/><text x="45" y="210">a:1</text>
+      <rect x="95" y="190" width="40" height="30" rx="6" fill="#e3f1f0" stroke="#0f6e6e"/><text x="115" y="210">b:3</text>
+    </g>
+  </svg>
+  <figcaption>Huffman tree. Codes: a = 000, b = 001, c = 01, d = 10, e = 11. Cost = 1·3 + 3·3 + 5·2 + 7·2 + 8·2 = 52.</figcaption></figure>
+  <p><b>Proof outline (ContentSoFar2):</b> greedy choice property: in some optimal tree, the two least-frequent symbols are siblings at the deepest level. Swapping a low-frequency leaf deeper never increases the cost. Optimal substructure: OPTIMAL ≥ OPTIMAL-GREEDY-CHOICE = CONTRACTED + x.freq + y.freq ≥ SUBPROBLEM + x.freq + y.freq = ALGORITHMIC.</p>
+
+  <h3>6.4 Task scheduling (HW4 Q2)</h3>
+  <p>Minimize the sum of completion times by doing the <b>shortest task first</b>. Greedy choice property: if the shortest task isn't first, swap it with the task right before it. The pair still finishes at the same time, but the shorter one now finishes earlier, so the total doesn't increase. Optimal substructure: removing the first task (duration t) from either schedule lowers the cost by exactly n·t, because every task's completion time drops by t. So cost(GRD) = cost(GRD<sub>sub</sub>) + nt ≤ cost(OPT<sub>sub</sub>) + nt = cost(OPT).</p>
+
+  <div class="check"><div class="lab">Learning check 6</div>
+    <div class="mcq" data-a="c"><p>In Huffman's algorithm, which two symbols get merged first, given f:12, g:4, h:9, i:5, j:20?</p>
+      <ol><li>j and f</li><li>g and h</li><li>g and i</li><li>h and i</li></ol>
+      <div class="ex">Always merge the two smallest frequencies: g(4) and i(5) → 9.</div></div>
+    <div class="mcq" data-a="b"><p>What does the greedy choice property say?</p>
+      <ol><li>Every optimal solution makes the greedy choice</li><li>Some optimal solution makes the greedy choice</li><li>The greedy solution is unique</li><li>The subproblem is solved optimally</li></ol>
+      <div class="ex">Only <i>some</i> optimal solution needs to make it. That's why the proof modifies a generic OPT to include the greedy choice.</div></div>
+  </div>
+
+  <div class="prac"><div class="lab">Practice (exam style)</div>
+  <p class="q">1. HW4 Q1: build a Huffman code for a:5, b:6, c:8, d:10, e:12, f:15, g:20, h:22.</p>
+  <details class="sol"><summary>Show solution</summary><p>Merges: a+b = 11; c+d = 18; ab+e = 23; f+cd = 33; g+h = 42; (abe)+(cdf) = 56; base case 56 vs 42. Codes: a 0000, b 0001, c 0100, d 0101, e 001, f 011, g 10, h 11.</p></details>
+  <p class="q">2. A friend proposes this activity-selection rule: "pick the activity that <i>starts last</i>, remove its conflicts, and repeat." Prove or disprove it.</p>
+  <details class="sol"><summary>Show solution</summary><p>It's <b>optimal</b>: it's the mirror image of "finishes first" (reverse time). Greedy choice: if OPT's last-starting activity b isn't a, the overall last starter, replace b with a. Since s<sub>a</sub> ≥ s<sub>b</sub>, and every other OPT activity finishes before b starts, there are no conflicts. Optimal substructure follows by the same GRD/SUB/OPT/OPT′ chain.</p></details>
+  <p class="q">3. Disprove: "For 0-1 knapsack, take items in decreasing value/weight ratio."</p>
+  <details class="sol"><summary>Show solution</summary><p>Capacity 50; items (w=10, v=60), (20, 100), (30, 120). Ratios 6, 5, 4. Greedy takes the first two for value 160; the last one no longer fits. Optimal takes items 2 + 3 for value 220.</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b6"> I've finished this block</label>
+</section>
+<section class="block" id="b7">
+  <div class="bhead"><span class="bnum">Block 7</span><h2>Graph basics &amp; minimum spanning trees</h2>
+    <span class="pill w">~7% of exam</span><span class="pill e2">Exam 2 review</span><span class="pill hw5">HW5 Q1 (new)</span><span class="stars">★★</span></div>
+  <p class="builds"><b>Builds on:</b> Block 6 (exchange arguments, greedy) and Block 2 (loop invariants). <b>Used by:</b> Blocks 8–10. The graph vocabulary and the O(V+E) notation here are used in every graph question.</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">7.1 Graph vocabulary (start here if graphs feel fuzzy)</h3>
+  <div class="box def"><span class="bt">Vocabulary</span>
+  <ul>
+    <li><b>Graph G = (V, E):</b> a set of <b>vertices</b> V (nodes) and <b>edges</b> E (connections). By convention, V and E inside a big-O mean <i>how many</i> vertices and edges there are.</li>
+    <li><b>Directed</b> edge (u, v) or u→v: one-way. <b>Undirected</b> edge {u, v}: two-way. <b>Weighted</b>: each edge has a number w(u, v).</li>
+    <li><b>Simple graph:</b> no self-loops and no duplicate edges. So E ≤ V² and lg E = Θ(lg V).</li>
+    <li><b>Path:</b> a sequence of vertices joined by edges. <b>Cycle:</b> a path that returns to its start. <b>Acyclic:</b> has no cycles. <b>DAG</b> = directed acyclic graph.</li>
+    <li><b>Connected</b> (undirected): there's a path between every pair of vertices. <b>Tree:</b> connected and acyclic. A tree on V vertices has exactly V − 1 edges, and adding any edge creates exactly one cycle.</li>
+    <li><b>Spanning tree</b> of G: a tree that uses edges of G and reaches every vertex.</li>
+    <li><b>Cut:</b> a split of V into two groups (S, V−S). An edge <b>crosses</b> the cut if its endpoints are in different groups.</li>
+    <li><b>Dense</b> graph: E close to V². <b>Sparse</b> graph: E close to V.</li>
+  </ul></div>
+  <div class="tw"><table class="t">
+    <tr><th>Representation</th><th>Space</th><th>Is (u,v) an edge?</th><th>List u's neighbors</th><th>Used for</th></tr>
+    <tr><td>Adjacency <b>list</b>: for each vertex, a list of its neighbors</td><td>Θ(V + E)</td><td>O(degree of u)</td><td>O(degree of u)</td><td>DFS, Dijkstra, almost everything in this course</td></tr>
+    <tr><td>Adjacency <b>matrix</b>: a V×V table of 0/1 or weights</td><td>Θ(V²)</td><td>O(1)</td><td>Θ(V)</td><td>Floyd–Warshall, dense graphs</td></tr>
+  </table></div>
+  <p><b>Why "O(V + E)" keeps appearing:</b> an algorithm that touches each vertex once and scans each adjacency list once does V + (sum of all list lengths) = V + E work. (In an undirected graph the lists add up to 2E.)</p>
+
+  <h3>7.2 The MST problem and the cut property</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>You want to connect every town with roads at minimum total cost. A <b>minimum spanning tree (MST)</b> of a connected, weighted, undirected graph is a spanning tree with the smallest total edge weight. Both MST algorithms grow a set of "safe" edges one at a time, and both rely on one fact:</p>
+  <p style="text-align:center"><b>Cut property:</b> for any cut, a minimum-weight edge crossing it belongs to some MST.</p></div>
+
+  <h3>7.3 Kruskal's algorithm</h3>
+  <pre>Sort edges by weight, increasing
+S ← ∅
+for each edge e in that order:
+    if S ∪ {e} has no cycle: S ← S ∪ {e}
+return S</pre>
+  <figure class="g"><div data-graph="mst1"></div><figcaption>Example graph for both MST algorithms.</figcaption></figure>
+  <div class="tw"><table class="t">
+    <tr><th>Edge (sorted)</th><td>B–C 1</td><td>B–D 2</td><td>D–E 2</td><td>A–C 3</td><td>E–F 3</td><td>A–B 4</td><td>C–D 4</td><td>D–F 5</td><td>C–E 6</td></tr>
+    <tr><th>Action</th><td class="hl2">add</td><td class="hl2">add</td><td class="hl2">add</td><td class="hl2">add</td><td class="hl2">add</td><td>skip (cycle A-B-C)</td><td>skip (cycle B-C-D)</td><td>skip (cycle D-E-F)</td><td>skip</td></tr>
+  </table></div>
+  <figure class="g"><div data-graph="mst1sol"></div><figcaption>The MST (green): B–C, B–D, D–E, A–C, E–F. Total weight 11 = V − 1 = 5 edges.</figcaption></figure>
+  <p><b>Running time:</b> sorting is O(E lg E). The cycle tests use a <b>disjoint-set</b> (union-find) structure: "are u and v already in the same component?" That costs O(E·α(E)) for all E edges, where α is the inverse Ackermann function, which is effectively constant. The total is dominated by the sort: <b>O(E lg E) = O(E lg V)</b>.</p>
+
+  <h3>7.4 Prim's algorithm</h3>
+  <pre>Start the tree at any vertex r
+For every other vertex v: key[v] ← lightest edge from v into the tree (∞ if none)
+repeat V−1 times:
+    u ← the non-tree vertex with the smallest key        (EXTRACT-MIN)
+    add u (and its lightest edge) to the tree
+    for each neighbor v of u not in the tree:
+        key[v] ← min(key[v], w(u,v))                      (DECREASE-KEY)</pre>
+  <p>From A on the same graph: add A–C(3), then B–C(1), then B–D(2), then D–E(2), then E–F(3). Same MST, total 11.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Priority queue</th><th>EXTRACT-MIN (V times)</th><th>DECREASE-KEY (≤ E times)</th><th>Total</th></tr>
+    <tr><td>Binary heap</td><td>O(lg V)</td><td>O(lg V)</td><td><b>O((V + E) lg V) = O(E lg V)</b> (connected)</td></tr>
+    <tr><td>Fibonacci heap</td><td>O(lg V)</td><td>O(1)</td><td><b>O(E + V lg V)</b></td></tr>
+  </table></div>
+  <p>Prim's structure is identical to Dijkstra's (Block 8); only the key changes: Prim uses the <i>lightest single edge</i> into the tree, Dijkstra the <i>shortest total path</i>.</p>
+
+  <h3>7.5 Why they work: the exchange proof (both algorithms)</h3>
+  <div class="box tmpl"><span class="bt">Cut-property exchange argument (ContentSoFar2)</span>
+  <p><b>Claim (an invariant):</b> the partial edge set S is a subset of some MST T.</p>
+  <p>The algorithm adds edge e = (u, v), which is a minimum-weight edge crossing some cut that no edge of S crosses. For Prim, the cut is (tree, rest). For Kruskal, it's (u's component, everything else). If e ∈ T, we're done. If not, adding e to T creates a cycle. That cycle crosses the cut at e, so it must cross it again at some other edge e′ (a cycle that leaves a side has to come back). Remove e′. Then T′ = T + e − e′ is a spanning tree with w(T′) = w(T) + w(e) − w(e′) ≤ w(T), because e is minimum across the cut. So T′ is also an MST, and S ∪ {e} ⊆ T′. ∎</p></div>
+  <p><b>Kruskal as a loop invariant</b> (Exam 2 notes): "S is a subset of some MST, and every edge among the first i examined is either in S or would create a cycle with S." <i>Init:</i> ∅ is a subset of every MST, and the second part is vacuous for i = 0. <i>Maintenance:</i> the exchange argument above. <i>Termination:</i> i increases up to |E|. <i>Partial correctness:</i> at the end no edge can be added without a cycle, so S is a spanning tree contained in an MST T. Since both have V − 1 edges, S = T.</p>
+
+  <h3>7.6 HW5 Q1: reverse-delete <span class="pill new">NEW since Exam 2</span> <span class="pill hw5">HW5</span></h3>
+  <p class="q"><b>Problem:</b> start with S = E. For each edge e in <i>non-increasing</i> weight order: if S − e is still connected, set S ← S − e. Show that at each step, S is a <b>superset</b> of some MST.</p>
+  <div class="box note"><span class="bt">Note</span><p>The project doesn't include an official HW5 solution. This is a full-credit-style answer built from the same exchange argument.</p></div>
+  <details class="sol"><summary>Show the full proof</summary>
+  <p><b>Invariant:</b> S ⊇ T for some MST T.</p>
+  <p><b>Initialization:</b> S = E contains every MST, and an MST exists because G is connected.</p>
+  <p><b>Maintenance:</b> suppose S ⊇ T for an MST T, and we examine edge e.</p>
+  <ul>
+    <li>If S − e is disconnected, S doesn't change. ✓</li>
+    <li>If S − e is connected and e ∉ T, then S − e ⊇ T still. ✓</li>
+    <li>If S − e is connected and e ∈ T: removing e from T splits T into two components, which defines a cut (A, B). Since S − e is connected, e lies on a cycle C in S. Every other edge f on C has <b>not been examined yet</b>. An examined edge that was kept was kept because removing it disconnected the graph at that time, meaning it was a bridge. S has only lost edges since then, so f would still be a bridge, and a bridge can't lie on a cycle. Since edges are examined in non-increasing order, every other edge on C has w(f) ≤ w(e). The cycle C crosses the cut (A, B) at e, so it crosses it again at some edge f ≠ e, and f ∈ S − e. Then T′ = T − e + f is a spanning tree with w(T′) = w(T) − w(e) + w(f) ≤ w(T), so T′ is an MST, and T′ ⊆ S − e. ✓</li>
+  </ul>
+  <p><b>Termination:</b> every edge is examined exactly once.</p>
+  <p><b>At the end:</b> S is connected (we never disconnect it), and every remaining edge was kept because it's a bridge, so S has no cycles. So S is a spanning tree that contains an MST T. Both have V − 1 edges, so S = T is an MST. ∎</p>
+  </details>
+
+  <div class="check"><div class="lab">Learning check 7</div>
+    <div class="mcq" data-a="c"><p>Kruskal's running time is dominated by:</p>
+      <ol><li>The cycle checks, O(V²)</li><li>Building the adjacency list</li><li>Sorting the edges, O(E lg E)</li><li>Extract-min operations</li></ol>
+      <div class="ex">The union-find checks are nearly linear, O(E·α(E)). Sorting is O(E lg E).</div></div>
+    <div class="mcq" data-a="a"><p>A spanning tree of a connected graph with 10 vertices has how many edges?</p>
+      <ol><li>9</li><li>10</li><li>45</li><li>It depends on the graph</li></ol>
+      <div class="ex">Every tree on V vertices has V − 1 edges.</div></div>
+    <div class="mcq" data-a="d"><p>In the exchange proof, after adding e to the MST T, why must there be another edge e′ crossing the same cut?</p>
+      <ol><li>Because T has V edges</li><li>Because e is the heaviest edge</li><li>Because the cut has exactly two edges</li><li>Because the cycle formed must cross back to the side it started from</li></ol>
+      <div class="ex">A cycle that crosses from one side of the cut to the other has to return, so it crosses an even number of times. That gives the second edge e′ to remove.</div></div>
+  </div>
+
+  <div class="prac"><div class="lab">Practice (exam style)</div>
+  <figure class="g"><div data-graph="mst6"></div><figcaption>Practice graph.</figcaption></figure>
+  <p class="q">1. Run Kruskal on this graph and list the edges in the order they're added or skipped. Then run Prim starting from A and list the order vertices join. What is the MST weight?</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>Kruskal:</b> E–F 1 add, A–B 2 add, B–C 3 add, C–F 4 add, B–E 5 skip (B-C-F-E cycle), A–D 6 add (that's 5 edges, so done; C–E 7, B–D 8, D–E 9 would all be skipped).</p>
+  <p><b>Prim from A:</b> A → B (2) → C (3) → F (4) → E (1) → D (6). <b>MST weight = 1 + 2 + 3 + 4 + 6 = 16.</b></p></details>
+  <p class="q">2. True or false, with justification: if every edge weight is increased by the same constant c, the MST doesn't change.</p>
+  <details class="sol"><summary>Show solution</summary><p><b>True.</b> Every spanning tree has exactly V − 1 edges, so every tree's weight goes up by exactly (V − 1)c and the ranking of trees is unchanged. Also, Kruskal's sorted order doesn't change. (Contrast: shortest <i>paths</i> can change, because paths with more edges gain more. See Block 8.)</p></details>
+  <p class="q">3. Prove: if all edge weights are distinct, the MST is unique.</p>
+  <details class="sol"><summary>Show solution</summary><p>Suppose T₁ ≠ T₂ are both MSTs. Let e be the lightest edge that's in exactly one of them; say e ∈ T₁. Adding e to T₂ creates a cycle, and that cycle has some edge e′ ∉ T₁ (since T₁ has no cycles). Because e′ is in exactly one tree and e is the lightest such edge, w(e) &lt; w(e′) (weights are distinct). Then T₂ + e − e′ is lighter than T₂, which contradicts T₂ being an MST.</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b7"> I've finished this block</label>
+</section>
+<section class="block" id="b8">
+  <div class="bhead"><span class="bnum">Block 8</span><h2>Shortest paths: Dijkstra, Bellman–Ford, Floyd–Warshall, Johnson</h2>
+    <span class="pill w">~7% of exam</span><span class="pill e2">Exam 2 review</span><span class="pill hw5">HW5 Q2 (new)</span><span class="stars">★★</span></div>
+  <p class="builds"><b>Builds on:</b> Block 7 (graphs, priority queues, Prim's structure), Block 5 (Floyd–Warshall is a DP), and Block 6 (Dijkstra is greedy). <b>Used by:</b> Block 10. Shortest paths on a DAG reuse <i>relaxation</i> from this block.</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">8.1 The problem and relaxation</h3>
+  <div class="box def"><span class="bt">Vocabulary</span>
+  <ul>
+    <li><b>Single-source shortest paths (SSSP):</b> given a directed, weighted graph and a source s, find the least-total-weight path from s to every vertex.</li>
+    <li><b>δ(s, v):</b> the true shortest-path weight. <b>v.d</b> (written v.δ in the notes): the algorithm's current best estimate. <b>v.π</b>: the parent of v on the best path found so far.</li>
+    <li><b>Negative-weight cycle:</b> a cycle whose total weight is &lt; 0. If one is reachable from s, shortest paths through it aren't defined, because you can loop forever and keep decreasing the weight.</li>
+    <li><b>Relax edge (u, v):</b> "is going through u better?" <code>if u.d + w(u,v) &lt; v.d: v.d ← u.d + w(u,v); v.π ← u</code></li>
+  </ul></div>
+  <p>Every SSSP algorithm here is "relax edges in a clever order." <b>Dijkstra</b> relaxes edges out of the closest unfinished vertex. <b>Bellman–Ford</b> relaxes every edge, V times. <b>DAG-SSSP</b> (Block 10) relaxes edges in topological order.</p>
+
+  <h3>8.2 Dijkstra's algorithm (no negative edges)</h3>
+  <pre>s.d ← 0; every other v.d ← ∞; put all vertices in a min-priority queue Q
+while Q not empty:
+    u ← EXTRACT-MIN(Q)          // u's distance is now final ("in-group")
+    for each edge (u, v): RELAX(u, v)   // may DECREASE-KEY v</pre>
+  <figure class="g"><div data-graph="dij1"></div><figcaption>Dijkstra example (source s).</figcaption></figure>
+  <div class="tw"><table class="t c">
+    <tr><th>Step: extract</th><th>s</th><th>t</th><th>x</th><th>y</th><th>z</th><th>What changed</th></tr>
+    <tr><td>init</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td></td></tr>
+    <tr><td>s (0)</td><td class="hl2">0</td><td>10</td><td>∞</td><td>5</td><td>∞</td><td>relax s→t, s→y</td></tr>
+    <tr><td>y (5)</td><td>0</td><td>8</td><td>14</td><td class="hl2">5</td><td>7</td><td>y→t: 5+3 = 8 &lt; 10; y→x: 14; y→z: 7</td></tr>
+    <tr><td>z (7)</td><td>0</td><td>8</td><td>13</td><td>5</td><td class="hl2">7</td><td>z→x: 7+6 = 13 &lt; 14</td></tr>
+    <tr><td>t (8)</td><td>0</td><td class="hl2">8</td><td>9</td><td>5</td><td>7</td><td>t→x: 8+1 = 9 &lt; 13</td></tr>
+    <tr><td>x (9)</td><td>0</td><td>8</td><td class="hl2">9</td><td>5</td><td>7</td><td>x→z: 13 &gt; 7, no change</td></tr>
+  </table></div>
+  <figure class="g"><div data-graph="dij1sol"></div><figcaption>Final distances, with the shortest-path tree in bold (parents: y←s, t←y, z←y, x←t).</figcaption></figure>
+  <div class="tw"><table class="t">
+    <tr><th>Store distances in…</th><th>EXTRACT-MIN</th><th>DECREASE-KEY</th><th>Total (V extracts, ≤ E decreases)</th><th>Best for</th></tr>
+    <tr><td>Unsorted array</td><td>O(V)</td><td>O(1)</td><td><b>O(V² + E) = O(V²)</b></td><td>dense graphs</td></tr>
+    <tr><td>Binary heap</td><td>O(lg V)</td><td>O(lg V)</td><td><b>O((V+E) lg V) = O(E lg V)</b></td><td>sparse graphs</td></tr>
+    <tr><td>Fibonacci heap</td><td>O(lg V)</td><td>O(1)</td><td><b>O(E + V lg V)</b></td><td>best asymptotically</td></tr>
+  </table></div>
+  <p><b>Correctness (ContentSoFar2):</b> when u is extracted, its estimate is a real shortest path. Any path to u has to leave the finished set somewhere. The first step out of the set is already accounted for in some estimate ≥ u.d (u was the minimum), and the rest of the path can't be negative because there are no negative edges. So no path beats u.d.</p>
+  <div class="box trap"><span class="bt">Why Dijkstra fails with a negative edge</span>
+  <figure class="g"><div data-graph="dijFail"></div></figure>
+  <p>Dijkstra extracts s, then a (d = 2), then c (d = 3, via a), then b (d = 4). Relaxing b→a finds 4 − 3 = 1 &lt; 2, but a and c were already finalized and their edges already used. So c is stuck at 3, while the true distance is s→b→a→c = 4 − 3 + 1 = <b>2</b>. The step in the proof that says "the rest of the path can't be negative" is exactly what breaks.</p></div>
+
+  <h3>8.3 Bellman–Ford (negative edges allowed, no negative cycles)</h3>
+  <pre>s.d ← 0; others ∞
+repeat V − 1 times:
+    for each edge (u, v): RELAX(u, v)
+for each edge (u, v):                       // the V-th pass
+    if u.d + w(u,v) &lt; v.d: report "negative cycle"</pre>
+  <p><b>Invariant (Exam 2 notes):</b> after i passes, v.d ≤ the weight of the best path to v that uses at most i edges. Why: if s → … → a → v is the best ≤ i-edge path, then after pass i−1, a.d is at most the weight of that path's prefix (by induction), and in pass i we relax (a, v). A shortest path has at most V − 1 edges (no repeated vertices), so V − 1 passes are enough. If something still improves in pass V, there must be a negative cycle.</p>
+  <figure class="g"><div data-graph="bf1"></div><figcaption>Bellman–Ford example. Edge order each pass: (t,x), (t,y), (t,z), (x,t), (y,x), (y,z), (z,x), (z,s), (s,t), (s,y).</figcaption></figure>
+  <div class="tw"><table class="t c">
+    <tr><th>After pass</th><th>s</th><th>t</th><th>x</th><th>y</th><th>z</th></tr>
+    <tr><td>0</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr>
+    <tr><td>1</td><td>0</td><td>6</td><td>∞</td><td>7</td><td>∞</td></tr>
+    <tr><td>2</td><td>0</td><td>6</td><td>4</td><td>7</td><td>2</td></tr>
+    <tr><td>3</td><td>0</td><td>2</td><td>4</td><td>7</td><td>2</td></tr>
+    <tr><td>4 (= V−1)</td><td>0</td><td class="hl2">2</td><td class="hl2">4</td><td class="hl2">7</td><td class="hl2">−2</td></tr>
+  </table></div>
+  <p>Pass 5 changes nothing, so there's no negative cycle. Final parents: t←x, x←y, y←s, z←t. <b>Running time:</b> V passes × E relaxations × O(1) = <b>O(VE)</b>.</p>
+
+  <div class="check"><div class="lab">Learning check 8.1–8.3</div>
+    <div class="mcq" data-a="b"><p>Which SSSP algorithm should you use on a sparse graph with some negative edges but no negative cycles?</p>
+      <ol><li>Dijkstra with a Fibonacci heap</li><li>Bellman–Ford</li><li>Prim</li><li>Kruskal</li></ol>
+      <div class="ex">Dijkstra can give wrong answers with negative edges. Bellman–Ford handles them in O(VE). (If the graph is a DAG, Block 10's O(V+E) method is even better.)</div></div>
+    <div class="mcq" data-a="a"><p>Dijkstra with a binary heap on a connected graph runs in:</p>
+      <ol><li>O(E lg V)</li><li>O(V²)</li><li>O(VE)</li><li>O(E + V lg V)</li></ol>
+      <div class="ex">O(V) extracts and O(E) decrease-keys, each O(lg V), gives O((V+E) lg V) = O(E lg V) when E ≥ V − 1.</div></div>
+  </div>
+
+  <h3>8.4 All-pairs shortest paths (APSP)</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Method</th><th>Negative edges?</th><th>Time</th></tr>
+    <tr><td>Bellman–Ford from every vertex</td><td>yes</td><td>V · O(VE) = O(V²E)</td></tr>
+    <tr><td>Dijkstra from every vertex (binary heap)</td><td>no</td><td>O(VE lg V)</td></tr>
+    <tr><td>Dijkstra from every vertex (Fibonacci heap)</td><td>no</td><td>O(VE + V² lg V)</td></tr>
+    <tr><td><b>Johnson's</b></td><td>yes</td><td>O(VE + V² lg V)</td></tr>
+    <tr><td><b>Floyd–Warshall</b></td><td>yes</td><td>O(V³)</td></tr>
+  </table></div>
+
+  <h4>Floyd–Warshall (a DP, so the Block 5 template applies)</h4>
+  <p><b>Subproblem:</b> SP[u, v, k] = the shortest path weight from u to v using only vertices 1…k as <i>intermediate</i> stops. <b>Decision:</b> does the path go through vertex k?</p>
+  <span class="eq">SP[u, v, 0] = 0 if u = v; w(u, v) if that edge exists; ∞ otherwise<br>SP[u, v, k] = min{ SP[u, v, k−1], &nbsp; SP[u, k, k−1] + SP[k, v, k−1] }</span>
+  <p><i>(The Exam 2 notes wrote SP[u,v,k−1] + SP[k,v,k−1] for the second term. It must be <b>u→k</b> plus <b>k→v</b>.)</i> <b>Running time:</b> V³ subproblems × O(1) = <b>O(V³)</b>. <b>Negative cycle check:</b> if SP[a, a, V] &lt; 0 for some a, then a is on a negative cycle. <b>Reconstruct paths:</b> keep π[u,v,k], the vertex just before v. If k isn't used, π[u,v,k] = π[u,v,k−1]. If k is used, π[u,v,k] = π[k,v,k−1].</p>
+  <figure class="g"><div data-graph="fw1"></div><figcaption>Floyd–Warshall example (4 vertices).</figcaption></figure>
+  <div class="two">
+    <div class="tw"><table class="t c"><caption style="font-size:.85rem">D⁰ (just the edges)</caption><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><th>1</th><td>0</td><td>3</td><td>∞</td><td>7</td></tr><tr><th>2</th><td>8</td><td>0</td><td>2</td><td>∞</td></tr><tr><th>3</th><td>5</td><td>∞</td><td>0</td><td>1</td></tr><tr><th>4</th><td>2</td><td>∞</td><td>∞</td><td>0</td></tr></table></div>
+    <div class="tw"><table class="t c"><caption style="font-size:.85rem">D¹ (may route through 1)</caption><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><th>1</th><td>0</td><td>3</td><td>∞</td><td>7</td></tr><tr><th>2</th><td>8</td><td>0</td><td>2</td><td class="hl">15</td></tr><tr><th>3</th><td>5</td><td class="hl">8</td><td>0</td><td>1</td></tr><tr><th>4</th><td>2</td><td class="hl">5</td><td>∞</td><td>0</td></tr></table></div>
+    <div class="tw"><table class="t c"><caption style="font-size:.85rem">D² (through 1, 2)</caption><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><th>1</th><td>0</td><td>3</td><td class="hl">5</td><td>7</td></tr><tr><th>2</th><td>8</td><td>0</td><td>2</td><td>15</td></tr><tr><th>3</th><td>5</td><td>8</td><td>0</td><td>1</td></tr><tr><th>4</th><td>2</td><td>5</td><td class="hl">7</td><td>0</td></tr></table></div>
+    <div class="tw"><table class="t c"><caption style="font-size:.85rem">D³ (through 1, 2, 3)</caption><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><th>1</th><td>0</td><td>3</td><td>5</td><td class="hl">6</td></tr><tr><th>2</th><td class="hl">7</td><td>0</td><td>2</td><td class="hl">3</td></tr><tr><th>3</th><td>5</td><td>8</td><td>0</td><td>1</td></tr><tr><th>4</th><td>2</td><td>5</td><td>7</td><td>0</td></tr></table></div>
+  </div>
+  <div class="tw" style="text-align:center"><table class="t c" style="display:inline-table"><caption style="font-size:.85rem">D⁴ = final answer</caption><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><th>1</th><td>0</td><td>3</td><td>5</td><td>6</td></tr><tr><th>2</th><td class="hl">5</td><td>0</td><td>2</td><td>3</td></tr><tr><th>3</th><td class="hl">3</td><td class="hl">6</td><td>0</td><td>1</td></tr><tr><th>4</th><td>2</td><td>5</td><td>7</td><td>0</td></tr></table></div>
+  <p>Example update in D¹: SP[2,4] = min{∞, SP[2,1] + SP[1,4]} = 8 + 7 = 15. In D⁴: SP[2,1] = min{7, SP[2,4] + SP[4,1]} = 3 + 2 = 5.</p>
+
+  <h4>Johnson's algorithm (reweighting)</h4>
+  <p>Goal: make every edge non-negative so Dijkstra can be run from every vertex, without changing which paths are shortest.</p>
+  <ol>
+    <li>Add a new vertex s with 0-weight edges to every vertex. Run Bellman–Ford from s and set h(v) = δ(s, v). (This also detects negative cycles.)</li>
+    <li>Reweight: ŵ(u, v) = w(u, v) + h(u) − h(v).</li>
+    <li>Run Dijkstra from every vertex on ŵ, then convert back: δ(u, v) = δ̂(u, v) − h(u) + h(v).</li>
+  </ol>
+  <p><b>Why paths keep their order:</b> along any path a → … → b the h terms telescope, so every a-to-b path changes by the same amount h(a) − h(b). <b>Why ŵ ≥ 0:</b> by the triangle inequality, δ(s,v) ≤ δ(s,u) + w(u,v), so w(u,v) + h(u) − h(v) ≥ 0. <b>Time:</b> O(VE) + V · O(E + V lg V) = <b>O(VE + V² lg V)</b>.</p>
+
+  <h3>8.5 HW5 Q2: verifying a shortest-path answer <span class="pill new">NEW since Exam 2</span> <span class="pill hw5">HW5</span></h3>
+  <p class="q"><b>Problem:</b> an unreliable source gives you final distances v.d and parent pointers v.π for SSSP from s, with non-negative weights. Can you verify the answer asymptotically faster than solving from scratch? What changes if there are negative edges?</p>
+  <details class="sol"><summary>Show a full answer (no official solution in the project; this is mine)</summary>
+  <p><b>Check, in O(V + E):</b></p>
+  <ol>
+    <li>s.d = 0 and s.π = NIL.</li>
+    <li><b>No edge can be relaxed:</b> for every edge (u, v), v.d ≤ u.d + w(u, v). (O(E))</li>
+    <li><b>Parents are tight:</b> for every v ≠ s with finite v.d, the edge (v.π, v) exists and v.d = v.π.d + w(v.π, v). Vertices with v.d = ∞ have π = NIL. (O(V))</li>
+    <li>The parent pointers form a tree rooted at s, with no cycles: walk or DFS the parent graph. (O(V))</li>
+  </ol>
+  <p><b>Why this is enough:</b> by (3) and (4), each finite v.d is the weight of an actual path from s, so v.d ≥ δ(s, v). By (2), induct along a true shortest path s = x₀, x₁, …, x<sub>k</sub> = v: x<sub>i</sub>.d ≤ x<sub>i−1</sub>.d + w ≤ δ(s, x<sub>i</sub>). So v.d ≤ δ(s, v). Together, v.d = δ(s, v).</p>
+  <p><b>Compare:</b> solving from scratch with Dijkstra is O(E + V lg V). Verifying is O(V + E). That's never slower, and asymptotically faster when the V lg V term matters (sparse graphs, E = o(V lg V)).</p>
+  <p><b>With negative edges:</b> the same O(V + E) check still works. Summing condition (2) around any cycle shows its total weight is ≥ 0, so a passing answer also proves there's no reachable negative cycle. Solving from scratch would need Bellman–Ford, O(VE), so verification is a much bigger win here.</p>
+  </details>
+
+  <div class="check"><div class="lab">Learning check 8.4–8.5</div>
+    <div class="mcq" data-a="c"><p>APSP on a dense graph (E ≈ V²) with negative edges. Which is asymptotically fastest?</p>
+      <ol><li>Bellman–Ford from each vertex: O(V⁴)</li><li>Dijkstra from each vertex</li><li>Floyd–Warshall O(V³) (Johnson's ties at O(V³) here)</li><li>Prim</li></ol>
+      <div class="ex">With E = V², Johnson's O(VE + V² lg V) = O(V³), the same as Floyd–Warshall, which is simpler. Dijkstra alone isn't safe with negative edges.</div></div>
+    <div class="mcq" data-a="d"><p>In Floyd–Warshall, how do you detect a negative-weight cycle?</p>
+      <ol><li>Run one more iteration</li><li>Some SP[u,v,V] = ∞</li><li>The table stops changing</li><li>Some diagonal entry SP[a,a,V] &lt; 0</li></ol>
+      <div class="ex">A vertex reaching itself with negative total weight means it's on a negative cycle.</div></div>
+  </div>
+
+  <div class="prac"><div class="lab">Practice (exam style)</div>
+  <figure class="g"><div data-graph="dij5"></div></figure>
+  <p class="q">1. Run Dijkstra from A. Give the order vertices are extracted and the d-values after each extraction.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <div class="tw"><table class="t c"><tr><th>Extract</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+  <tr><td>A</td><td>0</td><td>4</td><td>1</td><td>∞</td><td>∞</td></tr>
+  <tr><td>C (1)</td><td>0</td><td>3</td><td>1</td><td>6</td><td>9</td></tr>
+  <tr><td>B (3)</td><td>0</td><td>3</td><td>1</td><td>4</td><td>9</td></tr>
+  <tr><td>D (4)</td><td>0</td><td>3</td><td>1</td><td>4</td><td>7</td></tr>
+  <tr><td>E (7)</td><td>0</td><td>3</td><td>1</td><td>4</td><td>7</td></tr></table></div>
+  <p>Order: A, C, B, D, E. Shortest path to E: A→C→B→D→E (1+2+1+3 = 7).</p></details>
+
+  <figure class="g"><div data-graph="bf2"></div></figure>
+  <p class="q">2. Run Bellman–Ford from S using the edge order (A,C), (B,A), (B,C), (C,D), (S,A), (S,B). Show d after each pass. How many passes until nothing changes?</p>
+  <details class="sol"><summary>Show solution</summary>
+  <div class="tw"><table class="t c"><tr><th>Pass</th><th>S</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+  <tr><td>1</td><td>0</td><td>4</td><td>2</td><td>∞</td><td>∞</td></tr>
+  <tr><td>2</td><td>0</td><td>1</td><td>2</td><td>6</td><td>7</td></tr>
+  <tr><td>3</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  <tr><td>4</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></table></div>
+  <p>Stable after pass 3. Pass 4 (= V − 1) and the V-th check change nothing, so there's no negative cycle. A bad edge order makes Bellman–Ford need more passes. That's why it takes V − 1 in the worst case.</p></details>
+
+  <figure class="g"><div data-graph="fw3"></div></figure>
+  <p class="q">3. Run Floyd–Warshall on this 3-vertex graph. Give D⁰ through D³.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>D⁰ = [[0,4,3],[∞,0,−2],[1,∞,0]] → D¹ (via 1): SP[3,2] = 1 + 4 = 5 → [[0,4,3],[∞,0,−2],[1,5,0]] → D² (via 2): SP[1,3] = 4 − 2 = 2 → [[0,4,2],[∞,0,−2],[1,5,0]] → D³ (via 3): SP[2,1] = −2 + 1 = −1 → <b>[[0,4,2],[−1,0,−2],[1,5,0]]</b>. The diagonal is all 0, so there's no negative cycle.</p></details>
+
+  <p class="q">4. True or false: adding a constant c &gt; 0 to every edge weight doesn't change the shortest paths. Justify.</p>
+  <details class="sol"><summary>Show solution</summary><p><b>False.</b> A path with k edges gains kc. Example: s→t directly with weight 3, vs s→a→t with weights 1 + 1. Add 2 to every edge: the direct path becomes 5 and the two-edge path becomes 6, so the shortest path changes. (Contrast with MST, Block 7, where it stays the same.)</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b8"> I've finished this block</label>
+</section>
+<section class="block" id="b9">
+  <div class="bhead"><span class="bnum">Block 9</span><h2>Depth-first search &amp; its applications</h2>
+    <span class="pill w">~17% of exam</span><span class="pill new">NEW since Exam 2</span><span class="stars">★★★</span></div>
+  <p class="builds"><b>Builds on:</b> Block 7 (graph vocabulary, adjacency lists, O(V+E)), Block 2 (proof by contradiction and induction), Block 4 (recursion). <b>Used by:</b> Block 10 (topological order drives DAG shortest and longest paths). <b>This is the material from the Exam 3 notes. It hasn't been tested yet, so learn every proof.</b></p>
+  <p>Order of this block: 9.1 DFS → 9.2 edge types → 9.3 Parentheses Theorem → 9.4 White-Path Theorem → 9.5 cycle detection → 9.6 topological sort → 9.7 strongly connected components. Each piece uses the ones before it.</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">9.1 The DFS algorithm, with timestamps</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>Exploring a maze with a ball of string: always go deeper down an unexplored corridor. When you hit a dead end, back up to the most recent junction that still has an unexplored corridor. Recursion (a stack) does the backing up for you. DFS records two times for each vertex: when you <b>first arrive</b> (discovery) and when you <b>leave for good</b> (finish).</p></div>
+  <div class="box def"><span class="bt">Vocabulary</span>
+  <ul>
+    <li><b>White:</b> not discovered yet. <b>Gray:</b> discovered, but its visit is still running (it's on the recursion stack, and we'll come back to check its remaining edges). <b>Black:</b> finished; all of its outgoing edges have been explored.</li>
+    <li><b>u.d</b> = discovery time (turns gray). <b>u.f</b> = finish time (turns black). One global clock ticks from 1 to 2V, so 1 ≤ u.d &lt; u.f ≤ 2V.</li>
+    <li><b>u.π:</b> the vertex we came from when u was discovered (its parent).</li>
+    <li><b>DFS forest:</b> the parent edges form trees, one tree per top-level start. v is a <b>descendant</b> of u if u is an ancestor of v in this forest.</li>
+  </ul></div>
+  <pre>DFS(G):
+  for each vertex u: u.color ← WHITE; u.π ← NIL
+  time ← 0
+  for each vertex u (in the given order):
+      if u.color = WHITE: VISIT(u)
+
+VISIT(u):
+  time ← time + 1; u.d ← time; u.color ← GRAY
+  for each v in Adj[u]:                 // explore edge (u, v)
+      if v.color = WHITE: v.π ← u; VISIT(v)
+  u.color ← BLACK; time ← time + 1; u.f ← time</pre>
+  <p><b>Running time: Θ(V + E).</b> VISIT is called exactly once per vertex (only on white vertices, which immediately turn gray), and each adjacency list is scanned exactly once, for E steps in total.</p>
+
+  <h4>Worked example (vertices and neighbors in alphabetical order)</h4>
+  <figure class="g"><div data-graph="dfs1plain"></div><figcaption>Directed graph G: A→B, A→C, B→C, C→A, D→C, D→E, E→F, F→D.</figcaption></figure>
+  <div class="tw"><table class="t">
+    <tr><th>time</th><th>event</th><th>why</th></tr>
+    <tr><td>1</td><td>discover A</td><td>first white vertex in the outer loop</td></tr>
+    <tr><td>2</td><td>discover B</td><td>A→B, B is white (tree edge)</td></tr>
+    <tr><td>3</td><td>discover C</td><td>B→C, C is white (tree edge)</td></tr>
+    <tr><td>–</td><td>see C→A</td><td>A is <b>gray</b> → back edge</td></tr>
+    <tr><td>4</td><td>finish C</td><td>no more edges out of C</td></tr>
+    <tr><td>5</td><td>finish B</td><td></td></tr>
+    <tr><td>–</td><td>see A→C</td><td>C is <b>black</b> and A.d = 1 &lt; C.d = 3 → forward edge</td></tr>
+    <tr><td>6</td><td>finish A</td><td>first tree done</td></tr>
+    <tr><td>7</td><td>discover D</td><td>next white vertex in the outer loop (a new tree)</td></tr>
+    <tr><td>–</td><td>see D→C</td><td>C is black and D.d = 7 &gt; C.d = 3 → cross edge</td></tr>
+    <tr><td>8</td><td>discover E</td><td>D→E (tree edge)</td></tr>
+    <tr><td>9</td><td>discover F</td><td>E→F (tree edge)</td></tr>
+    <tr><td>–</td><td>see F→D</td><td>D is gray → back edge</td></tr>
+    <tr><td>10, 11, 12</td><td>finish F, E, D</td><td></td></tr>
+  </table></div>
+  <figure class="g"><div data-graph="dfs1"></div>
+  <figcaption>Labels show d/f. <span class="gl"><span class="lt">tree</span><span class="lb">back</span><span class="lf">forward</span><span class="lc">cross</span></span></figcaption></figure>
+
+  <h3>9.2 Classifying edges</h3>
+  <p>When DFS explores edge (u, v), look at v's color (and the timestamps):</p>
+  <div class="tw"><table class="t">
+    <tr><th>v's color when (u,v) is explored</th><th>Edge type</th><th>Meaning</th></tr>
+    <tr><td>white</td><td><b>tree</b></td><td>v gets discovered through this edge</td></tr>
+    <tr><td>gray</td><td><b>back</b></td><td>v is an ancestor of u (it's on the stack). <b>A back edge means there's a cycle.</b></td></tr>
+    <tr><td>black, and u.d &lt; v.d</td><td><b>forward</b></td><td>v is a non-child descendant of u</td></tr>
+    <tr><td>black, and u.d &gt; v.d</td><td><b>cross</b></td><td>v is in a finished, unrelated part of the forest</td></tr>
+  </table></div>
+  <p>In an <b>undirected</b> graph, DFS only produces tree and back edges.</p>
+
+  <div class="check"><div class="lab">Learning check 9.1–9.2</div>
+    <div class="mcq" data-a="b"><p>DFS explores edge (u, v) and finds v gray. What kind of edge is this, and what does it tell you?</p>
+      <ol><li>Tree edge; v is u's child</li><li>Back edge; the graph has a cycle</li><li>Cross edge; v is in another tree</li><li>Forward edge; v is a descendant</li></ol>
+      <div class="ex">Gray means v is still on the recursion stack, so v is an ancestor of u. The tree path v ⇝ u plus the edge (u, v) forms a cycle.</div></div>
+    <div class="mcq" data-a="c"><p>Why is DFS Θ(V + E) and not Θ(V·E)?</p>
+      <ol><li>It skips some edges</li><li>It uses a priority queue</li><li>Each vertex is visited once, and each adjacency list is scanned once in total</li><li>Because E ≤ V</li></ol>
+      <div class="ex">The work is a sum over vertices of (1 + out-degree) = V + E.</div></div>
+  </div>
+
+  <h3>9.3 The Parentheses Theorem <span class="stars">★★★</span></h3>
+  <div class="box tmpl"><span class="bt">Statement</span>
+  <p>For any two vertices u and v, <b>exactly one</b> of these holds:</p>
+  <ol>
+    <li>The intervals [u.d, u.f] and [v.d, v.f] are <b>disjoint</b>, and neither vertex is a descendant of the other.</li>
+    <li>[v.d, v.f] is <b>entirely inside</b> [u.d, u.f], and v is a descendant of u.</li>
+    <li>[u.d, u.f] is entirely inside [v.d, v.f], and u is a descendant of v.</li>
+  </ol>
+  <p>Intervals never <b>partially overlap</b>. Write "(u" at discovery and "u)" at finish, and you always get properly nested parentheses: <code>(A (B (C C) B) A) (D (E (F F) E) D)</code>.</p></div>
+  <figure class="g">
+  <svg viewBox="0 0 580 160" width="580" height="160" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+    <g font-weight="600" text-anchor="middle">
+      <rect x="40" y="18" width="225" height="22" rx="5" fill="#fde2c7" stroke="#c2410c"/><text x="152" y="33">A [1, 6]</text>
+      <rect x="85" y="46" width="135" height="22" rx="5" fill="#fde2c7" stroke="#c2410c"/><text x="152" y="61">B [2, 5]</text>
+      <rect x="130" y="74" width="45" height="22" rx="5" fill="#fde2c7" stroke="#c2410c"/><text x="152" y="89">C</text>
+      <rect x="310" y="18" width="225" height="22" rx="5" fill="#d6e6fb" stroke="#2563eb"/><text x="422" y="33">D [7, 12]</text>
+      <rect x="355" y="46" width="135" height="22" rx="5" fill="#d6e6fb" stroke="#2563eb"/><text x="422" y="61">E [8, 11]</text>
+      <rect x="400" y="74" width="45" height="22" rx="5" fill="#d6e6fb" stroke="#2563eb"/><text x="422" y="89">F</text>
+    </g>
+    <line x1="30" y1="118" x2="550" y2="118" stroke="#5b6370"/>
+    <g text-anchor="middle" fill="#5b6370">
+      <text x="40" y="136">1</text><text x="85" y="136">2</text><text x="130" y="136">3</text><text x="175" y="136">4</text><text x="220" y="136">5</text><text x="265" y="136">6</text>
+      <text x="310" y="136">7</text><text x="355" y="136">8</text><text x="400" y="136">9</text><text x="445" y="136">10</text><text x="490" y="136">11</text><text x="535" y="136">12</text>
+    </g>
+    <text x="290" y="154" text-anchor="middle" fill="#5b6370">time →</text>
+  </svg>
+  <figcaption>Discovery and finish intervals from the example: nested inside one tree, disjoint across trees.</figcaption></figure>
+  <div class="box tmpl"><span class="bt">Proof (Exam 3 notes)</span>
+  <p>Say u.d &lt; v.d (otherwise swap the names).</p>
+  <ul>
+    <li><b>If v.d &lt; u.f:</b> v was discovered while u was gray, i.e., during the recursive call VISIT(u). The chain of recursive calls from VISIT(u) down to VISIT(v) is a path of tree edges, so v is a descendant of u. A recursive call must return before its caller does, so VISIT(v) finishes before VISIT(u): v.f &lt; u.f. That's case 2 (nested).</li>
+    <li><b>If v.d &gt; u.f:</b> the intervals are disjoint. u was already black when v was discovered, so v wasn't discovered inside u's call and isn't its descendant (and u was discovered first, so u isn't v's descendant either). That's case 1.</li>
+    <li><b>Partial overlap</b> (u.d &lt; v.d &lt; u.f &lt; v.f) is impossible: it would mean VISIT(u) returned while VISIT(v), which it called, was still running.</li>
+  </ul></div>
+  <p><b>Corollary (often used):</b> v is a proper descendant of u ⇔ u.d &lt; v.d &lt; v.f &lt; u.f.</p>
+
+  <h3>9.4 The White-Path Theorem <span class="stars">★★★</span></h3>
+  <div class="box tmpl"><span class="bt">Statement</span>
+  <p>If, at the moment u is discovered, there is a path from u to v made entirely of <b>white</b> vertices, then v becomes a <b>descendant</b> of u. (The converse also holds, so it's an "if and only if" in CLRS.)</p></div>
+  <div class="box intu"><span class="bt">Intuition</span><p>Anything reachable from u through unexplored territory will get explored before VISIT(u) returns, because DFS doesn't leave u until everything it can reach that way is done.</p></div>
+  <div class="box tmpl"><span class="bt">Proof by contradiction (Exam 3 notes)</span>
+  <p>Suppose there's a white path from u to v when u is discovered, but v does <i>not</i> become a descendant of u. Let <b>x</b> be the <b>first vertex on the path that doesn't become a descendant of u</b>, and let <b>y</b> be the vertex just before x on the path. (y is u itself or a descendant of u.) Look at the moment VISIT(y) explores edge (y, x):</p>
+  <ul>
+    <li><b>Case 1, x is white:</b> x becomes y's child, so x is a descendant of y and therefore of u. Contradiction.</li>
+    <li><b>Case 2, x is gray or black:</b> x was discovered before y finished: x.d &lt; y.f. Since y is u or a descendant, y.f ≤ u.f. Since x was white when u was discovered, u.d &lt; x.d. So u.d &lt; x.d &lt; u.f: x is discovered inside u's interval. By the Parentheses Theorem, x's whole interval is nested inside u's, so x is a descendant of u. Contradiction.</li>
+  </ul>
+  <p>So v must be a descendant of u. ∎</p></div>
+  <div class="box exam"><span class="bt">Proof trick to reuse everywhere</span><p>"Let x be the <b>first</b> vertex on the path that [fails the property]." Then everything before x has the property, which you exploit. This exact move appears in the cycle-detection and SCC proofs.</p></div>
+
+  <div class="check"><div class="lab">Learning check 9.3–9.4</div>
+    <div class="mcq" data-a="c"><p>Which pair of DFS intervals is impossible?</p>
+      <ol><li>u = [1, 10], v = [2, 5]</li><li>u = [1, 4], v = [5, 8]</li><li>u = [2, 7], v = [4, 9]</li><li>u = [3, 6], v = [1, 8]</li></ol>
+      <div class="ex">[2,7] and [4,9] partially overlap, which the Parentheses Theorem forbids. The others are nested (A, D) or disjoint (B).</div></div>
+    <div class="mcq" data-a="a"><p>u.d = 3, v.d = 5, v.f = 6, u.f = 9. What can you conclude?</p>
+      <ol><li>v is a descendant of u</li><li>u is a descendant of v</li><li>They're in different DFS trees</li><li>The edge (u, v) must exist</li></ol>
+      <div class="ex">[5,6] is nested inside [3,9], so v is a descendant of u. It doesn't have to be a direct child, so the edge (u, v) needn't exist.</div></div>
+    <div class="mcq" data-a="d"><p>In the White-Path proof, why do we pick x as the <i>first</i> vertex on the path that isn't a descendant of u?</p>
+      <ol><li>So that x is white</li><li>So that x = v</li><li>So that x has no outgoing edges</li><li>So that its predecessor y on the path IS a descendant of u (or u itself), which we can use</li></ol>
+      <div class="ex">Choosing the first failure guarantees everything before it succeeded, so y is u or a descendant, giving y.f ≤ u.f.</div></div>
+  </div>
+
+  <h3>9.5 Cycle detection <span class="stars">★★</span></h3>
+  <div class="box tmpl"><span class="bt">Theorem: a directed graph has a cycle ⇔ DFS finds a back edge</span>
+  <p><b>(⇐) Back edge ⇒ cycle.</b> If exploring (u, v) finds v gray, then v is on the recursion stack, so it's an ancestor of u. The tree path v ⇝ u plus the edge (u, v) is a cycle.</p>
+  <p><b>(⇒) Cycle ⇒ DFS finds a back edge.</b> (The notes flag this as "need to show if a cycle exists, then one is found.") Let c be a cycle, let <b>v be the first vertex of c that DFS discovers</b>, and let u be the vertex before v on the cycle, so (u, v) is an edge. At time v.d, every other vertex on c is white, so the cycle gives a white path from v to u. By the <b>White-Path Theorem</b>, u becomes a descendant of v. So VISIT(u) runs while v is still gray, and when it explores (u, v), v is gray: a back edge. ∎</p></div>
+  <p><b>Algorithm:</b> run DFS; the graph has a cycle exactly when some explored edge leads to a gray vertex. Θ(V + E).</p>
+
+  <h3>9.6 Topological sort <span class="stars">★★★</span></h3>
+  <div class="box def"><span class="bt">Definition</span>
+  <p>A <b>topological order</b> of a DAG lists the vertices so that for every edge (u, v), <b>u appears before v</b>: all arrows point left to right. Think of course prerequisites, or putting on socks before shoes. It only exists if there are no cycles.</p></div>
+  <pre>TOPOLOGICAL-SORT(G):
+  run DFS(G) to compute finish times
+  output vertices in DECREASING order of finish time
+  (equivalently: as each vertex finishes, put it at the FRONT of a list)</pre>
+  <p><b>Θ(V + E)</b>: the same as DFS, since inserting at the front of a linked list is O(1).</p>
+  <figure class="g"><div data-graph="topo1"></div><figcaption>A DAG with DFS times d/f (alphabetical order).</figcaption></figure>
+  <p>Finish times: e 5, d 6, b 7, c 9, a 10, f 12. Decreasing order: <b>f, a, c, b, d, e</b>.</p>
+  <figure class="g"><div data-graph="topo1line"></div><figcaption>The same DAG in topological order. Every edge points right.</figcaption></figure>
+  <div class="box tmpl"><span class="bt">Proof of correctness (Exam 3 notes)</span>
+  <p>We need: for every edge (u, v), <b>u.f &gt; v.f</b>.</p>
+  <ul>
+    <li><b>Case 1, u discovered before v:</b> when u is discovered, v is white, and the edge (u, v) itself is a white path. By the White-Path Theorem v becomes a descendant of u, and by the Parentheses Theorem v finishes first: v.f &lt; u.f.</li>
+    <li><b>Case 2, v discovered before u:</b> u can't become a descendant of v. If it did, there'd be a path v ⇝ u, which together with (u, v) forms a cycle, but G is a DAG. So by the Parentheses Theorem the intervals are disjoint, and since v started first, v.f &lt; u.d &lt; u.f.</li>
+  </ul>
+  <p>Either way u.f &gt; v.f, so u comes earlier in decreasing-finish order. ∎ <i>(Same fact in one line: a DAG has no back edges, and for tree, forward, and cross edges, v.f &lt; u.f.)</i></p></div>
+
+  <div class="check"><div class="lab">Learning check 9.5–9.6</div>
+    <div class="mcq" data-a="b"><p>To topologically sort a DAG with DFS, output the vertices in order of:</p>
+      <ol><li>increasing discovery time</li><li>decreasing finish time</li><li>increasing finish time</li><li>decreasing discovery time</li></ol>
+      <div class="ex">For every edge (u, v) in a DAG, u.f &gt; v.f. Increasing discovery time can fail; try the example above (f is discovered last but must come first).</div></div>
+    <div class="mcq" data-a="a"><p>You run TOPOLOGICAL-SORT on a graph that secretly has a cycle. What should alert you?</p>
+      <ol><li>DFS encounters a back edge</li><li>Some vertex has finish time 2V</li><li>There are two DFS trees</li><li>A cross edge appears</li></ol>
+      <div class="ex">A back edge ⇔ a cycle (9.5). Cross edges are normal in DAGs.</div></div>
+  </div>
+
+  <h3>9.7 Strongly connected components (SCC) <span class="stars">★★★</span></h3>
+  <div class="box def"><span class="bt">Vocabulary</span>
+  <ul>
+    <li>u and v are <b>strongly connected</b> if there's a path u ⇝ v <i>and</i> a path v ⇝ u.</li>
+    <li>A <b>strongly connected component (SCC)</b> is a maximal group of vertices that are all mutually reachable. Every vertex is in exactly one SCC (possibly by itself).</li>
+    <li><b>Transpose G<sup>T</sup>:</b> the same vertices with every edge reversed. G and G<sup>T</sup> have <b>the same SCCs</b>, because reversing all edges keeps "mutually reachable" mutually reachable. Building G<sup>T</sup> takes O(V + E).</li>
+    <li><b>Component graph:</b> shrink each SCC to a single node. The result is always a <b>DAG</b> (if two SCCs reached each other, they'd be one SCC).</li>
+  </ul></div>
+  <pre>SCC(G):
+  1. DFS(G) to compute finish times u.f
+  2. compute G<sup>T</sup>
+  3. DFS(G<sup>T</sup>), but in the outer loop take vertices in DECREASING order of u.f from step 1
+  4. each tree in the step-3 DFS forest is one SCC</pre>
+  <p><b>Θ(V + E):</b> two DFS runs plus building the transpose.</p>
+  <div class="box intu"><span class="bt">Why it works, intuitively</span>
+  <p>The vertex with the largest finish time lies in a "source" SCC of the component DAG. In G<sup>T</sup>, every edge is reversed, so that SCC becomes a <i>sink</i>: DFS starting there can't leak into any other component. Peel that SCC off, and the next-largest finish time is in the next source, and so on.</p></div>
+
+  <h4>Worked example: the same graph G from 9.1</h4>
+  <p>Step 1 finish times: D 12, E 11, F 10, A 6, B 5, C 4. Step 2: reverse every edge.</p>
+  <figure class="g"><div data-graph="sccT"></div><figcaption>G<sup>T</sup>, labeled with step-1 finish times. Colors are the SCCs found.</figcaption></figure>
+  <div class="tw"><table class="t">
+    <tr><th>Step 3: start from (decreasing f)</th><th>DFS in G<sup>T</sup> reaches</th><th>SCC</th></tr>
+    <tr><td>D (f = 12)</td><td>D → F → E (E→D is gray, so stop)</td><td><b>{D, E, F}</b></td></tr>
+    <tr><td>E, F</td><td>already visited</td><td>–</td></tr>
+    <tr><td>A (f = 6)</td><td>A → C → B; C→D leads to an already-visited vertex in another tree</td><td><b>{A, B, C}</b></td></tr>
+  </table></div>
+  <figure class="g"><div data-graph="sccDag"></div><figcaption>Component graph of G: the single edge D→C becomes {D,E,F} → {A,B,C}. It's a DAG.</figcaption></figure>
+  <div class="box trap"><span class="bt">Traps</span>
+  <ul><li>Step 3 must run on G<sup>T</sup> and in decreasing finish order. If you start at an arbitrary vertex, a tree can swallow two SCCs. (The notes: "cannot start at whatever node you want.")</li>
+  <li>Use the finish times from the <b>first</b> DFS, not new ones.</li></ul></div>
+
+  <div class="box tmpl"><span class="bt">Proof of correctness (Exam 3 notes, cleaned up)</span>
+  <p>Show: <b>u and v are in the same SCC ⇔ they're in the same step-3 tree.</b></p>
+  <p><b>(⇒) Same SCC ⇒ same tree.</b> Let C be their SCC (also an SCC of G<sup>T</sup>), and let w be the first vertex of C discovered in step 3. At that moment, every vertex of C is white, and G<sup>T</sup> has paths from w to u and from w to v that stay inside C. Those are white paths. By the <b>White-Path Theorem</b>, u and v become descendants of w, so they're in w's tree.</p>
+  <p><b>(⇐) Same tree ⇒ same SCC.</b> Let r be the root of their step-3 tree.</p>
+  <ul>
+    <li>u is a descendant of r in the DFS of G<sup>T</sup>, so G<sup>T</sup> has a path r ⇝ u, which means G has a path <b>u ⇝ r</b>.</li>
+    <li>r was chosen as a root because it had the largest step-1 finish time among unvisited vertices, and every vertex in its tree was unvisited then. So <b>r.f &gt; u.f</b> (step-1 times).</li>
+    <li>Claim: in step 1, u is a descendant of r. Consider the path u ⇝ r in G, and let w be the first vertex on it discovered in step 1. If w ≠ r, then at w.d the rest of the path to r is white, so by the White-Path Theorem r becomes a descendant of w and finishes before it, r.f &lt; w.f. But w is in r's tree, so r.f &gt; w.f. Contradiction. So r is discovered first among the path's vertices: r.d &lt; u.d. By the Parentheses Theorem, r's and u's intervals are nested or disjoint. If disjoint, r.f &lt; u.d &lt; u.f, contradicting r.f &gt; u.f. So they're nested: u is a descendant of r, and G has a path <b>r ⇝ u</b>.</li>
+  </ul>
+  <p>So u and r are mutually reachable. The same holds for v, so u ⇝ r ⇝ v and v ⇝ r ⇝ u: they're in the same SCC. ∎</p></div>
+
+  <div class="check"><div class="lab">Learning check 9.7</div>
+    <div class="mcq" data-a="c"><p>In the SCC algorithm, the second DFS is run on ___ and its outer loop uses ___.</p>
+      <ol><li>G; increasing finish times from the first DFS</li><li>G<sup>T</sup>; increasing discovery times</li><li>G<sup>T</sup>; decreasing finish times from the first DFS</li><li>G; decreasing finish times from a DFS of G<sup>T</sup></li></ol>
+      <div class="ex">The textbook (and the notes') version: DFS on G, then DFS on G<sup>T</sup> in decreasing order of the first run's finish times.</div></div>
+    <div class="mcq" data-a="b"><p>Why is the component graph always a DAG?</p>
+      <ol><li>Because DFS produces trees</li><li>A cycle between components would make them mutually reachable, so they'd be a single SCC</li><li>Because G<sup>T</sup> has no cycles</li><li>Because SCCs have one vertex each</li></ol>
+      <div class="ex">SCCs are maximal, so a cycle among components would merge them.</div></div>
+  </div>
+
+  <div class="prac"><div class="lab">Practice (exam style)</div>
+  <figure class="g"><div data-graph="dfs2"></div><figcaption>Practice graph H (process vertices and neighbors alphabetically).</figcaption></figure>
+  <p class="q">1. Run DFS on H. Give d/f for every vertex, classify every edge, and say whether H has a cycle.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <figure class="g"><div data-graph="dfs2sol"></div></figure>
+  <div class="tw"><table class="t c"><tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th></tr>
+  <tr><th>d/f</th><td>1/14</td><td>2/7</td><td>3/4</td><td>5/6</td><td>8/13</td><td>9/12</td><td>10/11</td></tr></table></div>
+  <p>Tree: a→b, b→c, b→d, a→e, e→f, f→g. Back: c→a (a gray), g→e (e gray). Cross: d→c (c black, d.d = 5 &gt; 3), e→d (d black, 8 &gt; 5). No forward edges. <b>There's a back edge, so H has a cycle.</b> (Bonus: H is one single SCC, since a→e→d→c→a ties everything together.)</p></details>
+
+  <figure class="g"><div data-graph="scc7"></div><figcaption>Practice graph K.</figcaption></figure>
+  <p class="q">2. Find the SCCs of K with the two-pass algorithm. Show the first-pass finish times, the second-pass order, and the component DAG.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>Pass 1</b> (numeric order): 1: 1/14, 2: 2/13, 3: 3/4, 4: 5/12, 5: 6/11, 6: 7/10, 7: 8/9.</p>
+  <p><b>Pass 2</b> on K<sup>T</sup> in decreasing f: 1, 2, 4, 5, 6, 7, 3. From 1: 1→3→2 → <b>{1, 2, 3}</b>. From 4: 4→6→5 (4→2 is already visited) → <b>{4, 5, 6}</b>. From 7: 7 (7→6 is visited) → <b>{7}</b>.</p>
+  <p><b>Component DAG:</b> {1,2,3} → {4,5,6} → {7}.</p></details>
+
+  <figure class="g"><div data-graph="topo4"></div><figcaption>Practice DAG.</figcaption></figure>
+  <p class="q">3. Give a topological order using DFS (alphabetical order). Show the finish times.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>d/f: t 1/10, w 2/9, x 3/6, z 4/5, y 7/8, u 11/14, v 12/13. Decreasing f: <b>u, v, t, w, y, x, z</b>. Check: every edge goes left to right ✓.</p></details>
+
+  <p class="q">4. (Proof) Show that in a DFS of an <b>undirected</b> graph there are no cross edges.</p>
+  <details class="sol"><summary>Show solution</summary><p>Take an edge {u, v} and suppose u is discovered first. At u.d, v is white, and the edge is a white path, so by the White-Path Theorem v becomes a descendant of u. So the edge connects an ancestor and a descendant: it's a tree edge or a back edge, never a cross edge (which would join unrelated vertices).</p></details>
+
+  <p class="q">5. (Design) Given a directed graph, decide in O(V + E) whether it's <b>strongly connected</b> (one SCC).</p>
+  <details class="sol"><summary>Show solution</summary><p>Pick any vertex s. Run DFS from s in G: is every vertex reached? Run DFS from s in G<sup>T</sup>: is every vertex reached (meaning every vertex can reach s in G)? If both are yes, every u ⇝ s ⇝ v, so G is strongly connected. Two DFS runs plus the transpose: O(V + E). (Or run the SCC algorithm and check that there's exactly one tree.)</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b9"> I've finished this block</label>
+</section>
+<section class="block" id="b10">
+  <div class="bhead"><span class="bnum">Block 10</span><h2>Shortest &amp; longest paths in a DAG</h2>
+    <span class="pill w">~5% of exam</span><span class="pill new">NEW since Exam 2</span><span class="pill fps">Final practice set: DP_probs #3</span><span class="stars">★★★</span></div>
+  <p class="builds"><b>Builds on:</b> Block 9 (topological sort), Block 8 (relaxation, Dijkstra and Bellman–Ford for comparison), Block 5 (DP recurrences). This block ties three topics together, which makes it a natural exam question.</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">10.1 Single-source shortest paths on a DAG in O(V + E)</h3>
+  <div class="box intu"><span class="bt">Intuition</span>
+  <p>Bellman–Ford relaxes every edge V times because it doesn't know a good order. In a DAG we <i>do</i> know one: topological order. If we process vertices left to right, then by the time we reach v, every vertex that can lead into v is already final. So one pass is enough. Negative edges are fine, since a DAG has no cycles at all, let alone negative ones.</p></div>
+  <pre>DAG-SHORTEST-PATHS(G, s):
+  topologically sort the vertices (DFS)                 Θ(V + E)
+  s.d ← 0; all others ∞
+  for each vertex u in topological order (start at s; vertices before s stay ∞):
+      for each edge (u, v): RELAX(u, v)                  each edge once → Θ(E)</pre>
+  <p>Total: <b>Θ(V + E)</b>, faster than Dijkstra (O(E + V lg V)) or Bellman–Ford (O(VE)). The Exam 3 notes compare all three this way.</p>
+  <figure class="g"><div data-graph="dagW"></div><figcaption>A weighted DAG drawn in topological order r, s, a, b, c, t (source s). Note the negative edge c→t.</figcaption></figure>
+  <div class="tw"><table class="t c">
+    <tr><th>Process</th><th>r</th><th>s</th><th>a</th><th>b</th><th>c</th><th>t</th><th>Relaxations</th></tr>
+    <tr><td>init</td><td>∞</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>r comes before s, so it's unreachable from s</td></tr>
+    <tr><td>s</td><td>∞</td><td>0</td><td>2</td><td>6</td><td>∞</td><td>∞</td><td>s→a: 2, s→b: 6</td></tr>
+    <tr><td>a</td><td>∞</td><td>0</td><td>2</td><td>5</td><td>9</td><td>∞</td><td>a→b: 2+3 = 5 &lt; 6; a→c: 9</td></tr>
+    <tr><td>b</td><td>∞</td><td>0</td><td>2</td><td>5</td><td>6</td><td>10</td><td>b→c: 5+1 = 6 &lt; 9; b→t: 10</td></tr>
+    <tr><td>c</td><td>∞</td><td>0</td><td>2</td><td>5</td><td>6</td><td class="hl2">4</td><td>c→t: 6−2 = 4 &lt; 10</td></tr>
+    <tr><td>t</td><td>∞</td><td>0</td><td>2</td><td>5</td><td>6</td><td>4</td><td>no outgoing edges</td></tr>
+  </table></div>
+  <figure class="g"><div data-graph="dagWshort"></div><figcaption>Shortest-path distances from s and the shortest-path tree (bold): s→a→b→c→t.</figcaption></figure>
+  <p><b>Why it's correct:</b> take a shortest path s = x₀ → x₁ → … → x<sub>k</sub> = v. Topological order processes x₀, x₁, … in that order, so the path's edges get relaxed in path order. By the same reasoning as Bellman–Ford's invariant, after (x<sub>i−1</sub>, x<sub>i</sub>) is relaxed, x<sub>i</sub>.d = δ(s, x<sub>i</sub>). One pass in the right order does what Bellman–Ford needs V passes for.</p>
+
+  <h3>10.2 Longest path in a DAG (DP_probs #3) <span class="pill fps">Final practice set</span></h3>
+  <p class="q"><b>Problem:</b> given a simple DAG with edge weights and vertices s and t, find the length of the longest weighted path from s to t. Use dynamic programming, express the solution as a recurrence with base cases, and analyze the running time.</p>
+  <div class="prac"><div class="lab">Try writing the full answer first</div>
+  <details class="sol"><summary>Show the full-credit answer</summary>
+  <p><b>Subproblem:</b> let <b>LP[v]</b> be the weight of the longest path from s to v (−∞ if v isn't reachable from s).</p>
+  <p><b>Recurrence:</b> the longest path to v has to arrive along some last edge (u, v), so try them all:</p>
+  <span class="eq">LP[v] = max<sub>(u,v) ∈ E</sub> { LP[u] + w(u, v) } &nbsp;&nbsp; (max of an empty set = −∞)</span>
+  <p><b>Base case:</b> LP[s] = 0.</p>
+  <p><b>Order:</b> compute LP in <b>topological order</b> (DFS, Θ(V+E)), so every LP[u] on the right-hand side is already computed. Being a DAG guarantees there's no circular dependency. <b>Answer:</b> LP[t].</p>
+  <p><b>Running time:</b> V subproblems. Subproblem v takes O(in-degree(v)) time, and Σ<sub>v</sub> in-degree(v) = E. So the total is <b>Θ(V + E)</b>, including the topological sort. (The quick bound "V subproblems × O(V) each" = O(V²) is also correct, just looser; O(V+E) is the better answer.)</p>
+  <p><b>Example</b> (the DAG above, from s): LP[a] = 2; LP[b] = max{6, 2+3} = 6; LP[c] = max{2+7, 6+1} = 9; LP[t] = max{6+5, 9−2} = <b>11</b>, via the path s→b→t.</p>
+  <figure class="g"><div data-graph="dagWlong"></div><figcaption>Longest-path values from s. The bold edges are the ones that achieve each max.</figcaption></figure>
+  <p><b>Equivalent trick:</b> negate every weight and run DAG-SHORTEST-PATHS. The longest path is −(that shortest path).</p>
+  </details></div>
+  <div class="box trap"><span class="bt">Why "DAG" matters</span>
+  <p>In a general graph with cycles, the longest <i>simple</i> path problem is NP-hard: there's no known polynomial algorithm. Negating the weights doesn't help there either, because it creates negative cycles that Bellman–Ford can't handle. The DAG structure is what makes the DP well-defined: no vertex depends on itself.</p></div>
+
+  <div class="check"><div class="lab">Learning check 10</div>
+    <div class="mcq" data-a="d"><p>Single-source shortest paths on a DAG with negative edge weights. Fastest correct method?</p>
+      <ol><li>Dijkstra, O(E + V lg V)</li><li>Bellman–Ford, O(VE)</li><li>Floyd–Warshall, O(V³)</li><li>Topological sort, then relax in that order: O(V + E)</li></ol>
+      <div class="ex">Dijkstra can fail with negative edges. Bellman–Ford works but is slower. The DAG method is linear time.</div></div>
+    <div class="mcq" data-a="a"><p>Why must the longest-path DP be computed in topological order?</p>
+      <ol><li>So that every LP[u] with an edge (u, v) is known before LP[v] is computed</li><li>To detect negative cycles</li><li>Because DFS finishes in that order</li><li>To get O(V³) time</li></ol>
+      <div class="ex">Every predecessor of v appears earlier in topological order, so its value is ready.</div></div>
+  </div>
+
+  <div class="prac"><div class="lab">Practice (exam style)</div>
+  <p class="q">1. (Design + DP) Given a DAG and vertices s and t, count the number of distinct paths from s to t in O(V + E). Give the recurrence, base case, order, and runtime.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>Let P[v] be the number of paths from s to v. P[s] = 1. P[v] = Σ<sub>(u,v)∈E</sub> P[u]: every path to v ends with exactly one last edge (u, v), so the cases don't overlap. Compute in topological order. Answer: P[t]. Time: Σ in-degree = E, plus the sort, so Θ(V + E).</p>
+  <p>On the DAG above: P[s] = 1, P[a] = 1, P[b] = 1 + 1 = 2, P[c] = P[a] + P[b] = 3, P[t] = P[b] + P[c] = 5. The five paths: sabct, sabt, sact, sbct, sbt.</p></details>
+  <p class="q">2. (Design) <i>Critical path / scheduling:</i> tasks with durations and prerequisites form a DAG. What's the earliest time all tasks can be finished, if tasks can run in parallel?</p>
+  <details class="sol"><summary>Show solution</summary><p>This is a longest-path problem. Let F[v] be the earliest finish time of task v: F[v] = dur(v) + max<sub>(u,v)∈E</sub> F[u] (0 if v has no prerequisites). Compute in topological order; the answer is max<sub>v</sub> F[v]. Θ(V + E).</p></details>
+  <p class="q">3. Explain in two sentences why one pass suffices in a DAG but Bellman–Ford needs V − 1 passes in general.</p>
+  <details class="sol"><summary>Show solution</summary><p>Bellman–Ford's arbitrary edge order may relax a shortest path's edges out of sequence, so it needs up to V − 1 passes to guarantee each edge in the path is relaxed after the one before it. Topological order lists every path's vertices from left to right, so a single pass relaxes every path's edges in sequence.</p></details>
+  </div>
+
+  <label class="markdone"><input type="checkbox" data-done="b10"> I've finished this block</label>
+</section>
+<section class="block" id="b11">
+  <div class="bhead"><span class="bnum">Block 11</span><h2>Mock final exam</h2><span class="pill w">covers every block, weighted like the real exam (estimated)</span></div>
+  <p>Do this <b>after</b> finishing Blocks 1–10. Time yourself; 75 minutes (one class period) is a reasonable target. Part A is multiple choice and grades itself. For Part B, write full answers on paper in the professor's format, then open the solutions and grade yourself honestly.</p>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">Part A: multiple choice</h3>
+  <div class="mcq" data-a="c"><p>A1. (Asymptotics) Which statement is <b>false</b>?</p>
+    <ol><li>n lg n = O(n<sup>1.5</sup>)</li><li>2<sup>n+1</sup> = Θ(2ⁿ)</li><li>4ⁿ = Θ(2ⁿ)</li><li>n² = Ω(n lg n)</li></ol>
+    <div class="ex">4ⁿ/2ⁿ = 2ⁿ → ∞, so 4ⁿ = ω(2ⁿ). But 2<sup>n+1</sup> = 2·2ⁿ is just a constant factor.</div></div>
+  <div class="mcq" data-a="b"><p>A2. (Master Theorem) T(n) = 8T(n/2) + n³ is:</p>
+    <ol><li>Θ(n³)</li><li>Θ(n³ lg n)</li><li>Θ(n<sup>log₂8</sup>) = Θ(n³) by Case 1</li><li>Θ(n⁴)</li></ol>
+    <div class="ex">n<sup>log₂8</sup> = n³ = f(n), so Case 2: Θ(n³ lg n).</div></div>
+  <div class="mcq" data-a="b"><p>A3. (Recursion tree) T(n) = T(n/3) + T(2n/3) + n is:</p>
+    <ol><li>Θ(n)</li><li>Θ(n lg n)</li><li>Θ(n²)</li><li>Θ(n<sup>log₃2</sup>)</li></ol>
+    <div class="ex">Each full level sums to n (n/3 + 2n/3 = n), and the depth is between log₃ n and log<sub>3/2</sub> n, both Θ(lg n). So Θ(n lg n). Compare with T(n/5) + T(7n/10) + n, where the levels <i>shrink</i> (9/10), giving Θ(n).</div></div>
+  <div class="mcq" data-a="d"><p>A4. A procedure does O(1) work and then calls itself <b>twice</b> on input size n − 1. Its running time is:</p>
+    <ol><li>Θ(n)</li><li>Θ(n²)</li><li>Θ(n lg n)</li><li>Θ(2ⁿ)</li></ol>
+    <div class="ex">T(n) = 2T(n−1) + 1: the number of calls doubles at each of the n levels, so Θ(2ⁿ). (This is why fast exponentiation stores x instead of calling twice.)</div></div>
+  <div class="mcq" data-a="a"><p>A5. (DP runtime) A DP has subproblems X[1..n], and computing X[i] takes a max over all j &lt; i. The running time is:</p>
+    <ol><li>O(n²)</li><li>O(n)</li><li>O(n lg n)</li><li>O(2ⁿ)</li></ol>
+    <div class="ex">n subproblems × O(n) per subproblem.</div></div>
+  <div class="mcq" data-a="c"><p>A6. For the DAG with edges a→b, a→c, b→d, c→d, d→e, f→c (Block 9.6), which is <b>not</b> a valid topological order?</p>
+    <ol><li>f, a, c, b, d, e</li><li>a, f, b, c, d, e</li><li>a, b, c, f, d, e</li><li>f, a, b, c, d, e</li></ol>
+    <div class="ex">In C, f comes after c, but the edge f→c requires f before c.</div></div>
+  <div class="mcq" data-a="c"><p>A7. DFS explores (u, v) and finds v <b>black</b> with u.d &gt; v.d. The edge is a:</p>
+    <ol><li>tree edge</li><li>back edge</li><li>cross edge</li><li>forward edge</li></ol>
+    <div class="ex">Black and discovered before u means v is in a finished subtree unrelated to u: a cross edge.</div></div>
+  <div class="mcq" data-a="b"><p>A8. A DAG with 7 vertices has how many strongly connected components?</p>
+    <ol><li>1</li><li>7</li><li>It depends on the edges</li><li>0</li></ol>
+    <div class="ex">Two different vertices in the same SCC would be on a cycle. A DAG has no cycles, so every vertex is its own SCC.</div></div>
+  <div class="mcq" data-a="d"><p>A9. Dijkstra's algorithm with a Fibonacci heap runs in:</p>
+    <ol><li>O(V²)</li><li>O(E lg V)</li><li>O(VE)</li><li>O(E + V lg V)</li></ol>
+    <div class="ex">V extract-mins at O(lg V) each, plus E decrease-keys at O(1) each.</div></div>
+  <div class="mcq" data-a="a"><p>A10. The correct Floyd–Warshall recurrence is SP[u,v,k] = min{ SP[u,v,k−1], ___ }:</p>
+    <ol><li>SP[u,k,k−1] + SP[k,v,k−1]</li><li>SP[u,v,k−1] + SP[k,v,k−1]</li><li>SP[u,k,k] + SP[k,v,k]</li><li>SP[u,v,k−1] + w(k,v)</li></ol>
+    <div class="ex">Go from u to k, then k to v, using only vertices 1…k−1 as intermediates. (The notes' version, B, is a typo.)</div></div>
+  <div class="mcq" data-a="c"><p>A11. Huffman with frequencies a:2, b:3, c:7, d:8. What is the length of a's codeword?</p>
+    <ol><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+    <div class="ex">Merge a+b = 5; then 5 + c(7) = 12; then d(8) + 12 = 20. d is at depth 1, c at depth 2, and a and b at depth 3.</div></div>
+  <div class="mcq" data-a="b"><p>A12. Which algorithm finds SSSP on a DAG that has negative edges in Θ(V + E)?</p>
+    <ol><li>Dijkstra with a binary heap</li><li>Topological sort, then relax edges in topological order</li><li>Bellman–Ford with early stopping</li><li>Prim's algorithm</li></ol>
+    <div class="ex">Block 10.1.</div></div>
+  <div class="mcq" data-a="d"><p>A13. Intervals in a DFS: u = [4, 9]. Which v is possible?</p>
+    <ol><li>[3, 5]</li><li>[8, 12]</li><li>[2, 6]</li><li>[10, 11]</li></ol>
+    <div class="ex">[10, 11] is disjoint from [4, 9]. A, B, and C each partially overlap [4, 9], which the Parentheses Theorem rules out.</div></div>
+  <div class="mcq" data-a="a"><p>A14. Bellman–Ford reports a negative cycle when:</p>
+    <ol><li>an edge can still be relaxed after V − 1 passes</li><li>some distance is negative</li><li>some distance is ∞ after V − 1 passes</li><li>a vertex has no incoming edges</li></ol>
+    <div class="ex">Shortest simple paths use at most V − 1 edges, so any improvement in pass V means a negative cycle.</div></div>
+
+  <h3>Part B: written</h3>
+  <div class="prac"><div class="lab">B1. Divide &amp; conquer analysis (≈10 pts)</div>
+  <pre>Mystery(A[1..n]):
+  if n ≤ 1: return
+  split A into thirds A1, A2, A3
+  Mystery(A1); Mystery(A3)
+  for i ← 1 to n: (constant work)</pre>
+  <p class="q">Write the recurrence. Solve it with the Master Theorem (show the comparison and check regularity if needed), then confirm with a recursion tree.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p><b>T(n) = 2T(n/3) + n.</b> a = 2, b = 3, f(n) = n. n<sup>log₃2</sup> ≈ n<sup>0.63</sup>, and f(n) = n = Ω(n<sup>0.63+ε</sup>), so f is polynomially larger. Regularity: 2f(n/3) = (2/3)n ≤ c·n with c = 2/3 &lt; 1 ✓. Case 3: <b>Θ(n)</b>.</p>
+  <p>Recursion tree: level i has 2<sup>i</sup> subproblems of size n/3<sup>i</sup>, for a level total of n(2/3)<sup>i</sup>. The geometric sum with ratio 2/3 is ≤ 3n, so the root dominates: Θ(n). ✓</p></details></div>
+
+  <div class="prac"><div class="lab">B2. Dynamic programming design (≈15 pts)</div>
+  <p class="q">A street has n houses, and house i holds v<sub>i</sub> dollars. A robber can't rob two adjacent houses. Give a DP recurrence (define the subproblem, base cases, justification) for the maximum loot, analyze the running time, and compute the answer for v = (2, 7, 9, 3, 1).</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>Let <b>HR[i]</b> be the maximum loot from houses 1…i. House i is either skipped (HR[i−1]) or robbed, in which case house i−1 is off-limits (v<sub>i</sub> + HR[i−2]).</p>
+  <span class="eq">HR[0] = 0 · HR[1] = v₁ · HR[i] = max{ HR[i−1], v<sub>i</sub> + HR[i−2] } for i ≥ 2</span>
+  <p>n subproblems × O(1) = <b>O(n)</b>. For (2, 7, 9, 3, 1): HR = 0, 2, 7, 11, 11, <b>12</b> (houses 1, 3, 5: 2 + 9 + 1).</p></details></div>
+
+  <div class="prac"><div class="lab">B3. Turn an English solution into a recurrence (≈10 pts, DP_probs style)</div>
+  <p class="q"><i>Longest increasing subsequence:</i> "The longest increasing subsequence ending at position i is 1 (just a<sub>i</sub>), or 1 plus the longest increasing subsequence ending at some earlier position j whose value is smaller than a<sub>i</sub>, whichever is larger. The overall answer is the best over all ending positions." Write this as a recurrence with an equals sign, include base cases, and give the running time. Then compute it for a = (5, 2, 8, 6, 3, 6, 9, 7).</p>
+  <details class="sol"><summary>Show solution</summary>
+  <span class="eq">LIS[i] = 1 + max( {0} ∪ { LIS[j] : 1 ≤ j &lt; i, a<sub>j</sub> &lt; a<sub>i</sub> } ) &nbsp;&nbsp;·&nbsp;&nbsp; answer = max<sub>1≤i≤n</sub> LIS[i]</span>
+  <p>Base case: LIS[1] = 1 (the {0} handles "no smaller earlier element"). Running time: n subproblems × O(n) = <b>O(n²)</b>. Values: LIS = 1, 1, 2, 2, 2, 3, 4, 4, so the answer is <b>4</b> (e.g. 2, 3, 6, 9).</p></details></div>
+
+  <figure class="g"><div data-graph="dfs8"></div><figcaption>Graph M for B4 (vertices and neighbors in alphabetical order).</figcaption></figure>
+  <div class="prac"><div class="lab">B4. DFS by hand (≈15 pts)</div>
+  <p class="q">Run DFS on M. (a) Give d/f for every vertex. (b) Classify every edge. (c) Find the SCCs with the two-pass algorithm and draw the component DAG.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <figure class="g"><div data-graph="dfs8sol"></div></figure>
+  <p>(a) p 1/12, q 2/11, r 3/10, t 4/9, u 5/8, s 6/7.</p>
+  <p>(b) Tree: p→q, q→r, r→t, t→u, u→s. Back: r→p, s→t. <b>Forward: q→s</b> (s is black when q gets to it, and q.d = 2 &lt; s.d = 6).</p>
+  <p>(c) Decreasing f: p, q, r, t, u, s. DFS on M<sup>T</sup> from p: p→r→q (q→p is gray) → <b>{p, q, r}</b>. Next unvisited in that order is t: t→r is already visited, then t→s→u (s→q is visited, u→t is gray) → <b>{s, t, u}</b>. Component DAG: {p,q,r} → {s,t,u}, from the edges q→s and r→t.</p></details></div>
+
+  <div class="prac"><div class="lab">B5. Proof (≈15 pts)</div>
+  <p class="q">Prove: if a directed graph G contains a cycle, then every DFS of G produces at least one back edge. Name the theorem(s) you use.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>Let c be a cycle in G, and let v be the first vertex of c discovered by DFS. Let u be the vertex just before v on c, so (u, v) ∈ E. At time v.d, every other vertex of c is still white, so the portion of c from v to u is a white path. By the <b>White-Path Theorem</b>, u becomes a descendant of v. By the <b>Parentheses Theorem</b>, v.d &lt; u.d &lt; u.f &lt; v.f, so v is gray throughout VISIT(u). In particular, it's gray when VISIT(u) explores (u, v). An edge into a gray vertex is a back edge. ∎</p></details></div>
+
+  <div class="prac"><div class="lab">B6. Graph algorithm design (≈10 pts)</div>
+  <p class="q">A <i>Hamiltonian path</i> visits every vertex exactly once. Give an O(V + E) algorithm that decides whether a DAG has a Hamiltonian path, and justify it.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>Topologically sort the DAG: v₁, v₂, …, v<sub>V</sub> (Θ(V + E)). Check that every consecutive pair (v<sub>i</sub>, v<sub>i+1</sub>) is an edge (O(V + E) total by scanning adjacency lists). Answer yes iff all of them are.</p>
+  <p><b>Why:</b> (⇐) If all consecutive edges exist, v₁ → v₂ → … → v<sub>V</sub> is a Hamiltonian path. (⇒) If G has a Hamiltonian path h₁ → h₂ → … → h<sub>V</sub>, its edges force h₁ before h₂ before … before h<sub>V</sub> in <i>every</i> topological order. So there's only one topological order, it must be the one we computed, and all its consecutive edges exist.</p></details></div>
+
+  <div class="prac"><div class="lab">B7. True or false, with justification (≈10 pts)</div>
+  <p class="q">(a) If edge e is the unique heaviest edge on some cycle of a connected undirected graph, then e is in no MST.<br>(b) In an undirected connected graph, the shortest-path tree from any vertex s is always an MST.</p>
+  <details class="sol"><summary>Show solution</summary>
+  <p>(a) <b>True</b> (the cycle property). If an MST T contained e, removing e would split T into two parts. The cycle crosses between them at e and must cross again at some e′ with w(e′) &lt; w(e). Then T − e + e′ is a lighter spanning tree. Contradiction.</p>
+  <p>(b) <b>False.</b> A triangle with s–a = 2, s–b = 2, a–b = 1. The shortest-path tree from s uses s–a and s–b (weight 4). The MST uses a–b plus one of the s-edges (weight 3).</p></details></div>
+
+  <label class="markdone"><input type="checkbox" data-done="b11"> I've taken the mock exam</label>
+</section>
+<section class="block" id="b12">
+  <div class="bhead"><span class="bnum">Block 12</span><h2>Cheat sheets &amp; proof templates</h2><span class="pill w">review the night before</span></div>
+
+  <h3 style="border-top:none;padding-top:0;margin-top:.8em">Runtime cheat sheet</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Algorithm</th><th>Problem</th><th>Time</th><th>Notes</th></tr>
+    <tr><td>Merge sort</td><td>sorting</td><td>Θ(n lg n)</td><td>2T(n/2)+n</td></tr>
+    <tr><td>Max subarray (D&amp;C)</td><td>best contiguous sum</td><td>Θ(n lg n)</td><td>2T(n/2)+n</td></tr>
+    <tr><td>Karatsuba</td><td>n-bit multiplication</td><td>Θ(n<sup>log₂3</sup>) ≈ n<sup>1.585</sup></td><td>3T(n/2)+n</td></tr>
+    <tr><td>Strassen</td><td>n×n matrix multiplication</td><td>Θ(n<sup>log₂7</sup>) ≈ n<sup>2.81</sup></td><td>7T(n/2)+n²</td></tr>
+    <tr><td>Median of medians</td><td>selection (rank r)</td><td>O(n)</td><td>T(n/5)+T(7n/10)+n</td></tr>
+    <tr><td>Closest pair</td><td>2D points</td><td>Θ(n lg n)</td><td>with pre-sorting</td></tr>
+    <tr><td>Rod cutting</td><td>DP</td><td>O(n²)</td><td>n subproblems × n choices</td></tr>
+    <tr><td>LCS / edit distance</td><td>DP</td><td>O(mn)</td><td>O(1) per cell</td></tr>
+    <tr><td>0-1 knapsack</td><td>DP</td><td>O(nW)</td><td>pseudo-polynomial</td></tr>
+    <tr><td>Matrix chain / triangulation</td><td>DP</td><td>O(n³)</td><td>n² subproblems × n choices</td></tr>
+    <tr><td>Longest palindromic subsequence</td><td>DP</td><td>O(n²)</td><td></td></tr>
+    <tr><td>Coin change</td><td>DP</td><td>O(mn)</td><td>m denominations</td></tr>
+    <tr><td>Activity selection</td><td>greedy</td><td>O(n lg n)</td><td>O(n) if already sorted</td></tr>
+    <tr><td>Huffman</td><td>greedy</td><td>O(n lg n)</td><td>with a heap</td></tr>
+    <tr><td>Kruskal</td><td>MST</td><td>O(E lg E) = O(E lg V)</td><td>sort + union-find</td></tr>
+    <tr><td>Prim</td><td>MST</td><td>O(E lg V) binary heap · O(E + V lg V) Fibonacci</td><td>same shape as Dijkstra</td></tr>
+    <tr><td>Dijkstra</td><td>SSSP, w ≥ 0</td><td>O(V²) array · O(E lg V) binary · O(E + V lg V) Fibonacci</td><td>fails with negative edges</td></tr>
+    <tr><td>Bellman–Ford</td><td>SSSP, negative edges OK</td><td>O(VE)</td><td>detects negative cycles</td></tr>
+    <tr><td>DAG shortest/longest path</td><td>SSSP on a DAG</td><td>Θ(V + E)</td><td>topological sort + relax <span class="pill new">NEW</span></td></tr>
+    <tr><td>Floyd–Warshall</td><td>APSP</td><td>O(V³)</td><td>DP, negative edges OK</td></tr>
+    <tr><td>Johnson</td><td>APSP</td><td>O(VE + V² lg V)</td><td>Bellman–Ford + reweight + V × Dijkstra</td></tr>
+    <tr><td>DFS / cycle detection / topological sort / SCC</td><td>graph structure</td><td>Θ(V + E)</td><td><span class="pill new">NEW</span></td></tr>
+    <tr><td>Verify an SSSP answer</td><td>HW5 Q2</td><td>O(V + E)</td><td>check every edge <span class="pill new">NEW</span></td></tr>
+  </table></div>
+
+  <h3>Master Theorem card</h3>
+  <div class="box tmpl">
+  <p>T(n) = aT(n/b) + f(n). Compare f(n) with <b>n<sup>log<sub>b</sub>a</sup></b>:</p>
+  <ul>
+    <li>f polynomially smaller → Θ(n<sup>log<sub>b</sub>a</sup>) (leaves dominate)</li>
+    <li>f equal → Θ(n<sup>log<sub>b</sub>a</sup> lg n) (every level equal)</li>
+    <li>f polynomially larger + regularity a·f(n/b) ≤ c·f(n), c &lt; 1 → Θ(f(n)) (root dominates)</li>
+    <li>Differ by only a lg factor, unequal splits, or T(n−1)? → <b>use a recursion tree</b>.</li>
+  </ul></div>
+
+  <h3>Proof templates</h3>
+  <div class="two">
+    <div class="box tmpl"><span class="bt">DP answer</span>
+    <ol><li>"Let X[…] be …" (in words)</li><li>Recurrence with "=" and cases</li><li>Base cases</li><li>One-line justification per case</li><li>Time = #subproblems × time per subproblem</li></ol></div>
+    <div class="box tmpl"><span class="bt">Divide &amp; conquer</span>
+    <ol><li>Base case is correct</li><li>Assume (IH) the recursive calls are correct</li><li>Argue the combine step</li><li>Recurrence T(n) = aT(n/b) + f(n)</li><li>Solve: Master Theorem or recursion tree</li></ol></div>
+    <div class="box tmpl"><span class="bt">Greedy</span>
+    <ol><li><b>Greedy choice:</b> take any OPT; exchange in the greedy choice; still feasible and no worse</li><li><b>Optimal substructure:</b> |GRD| = |SUB| + 1, |SUB| ≥ |OPT′| (IH), |OPT′| = |OPT| − 1 ⇒ |GRD| ≥ |OPT|</li></ol></div>
+    <div class="box tmpl"><span class="bt">Loop invariant</span>
+    <ol><li>Initialization</li><li>Maintenance</li><li>Termination</li><li>Partial correctness</li></ol>
+    <p>MST: "S ⊆ some MST" (Kruskal/Prim) · "S ⊇ some MST" (reverse-delete)</p></div>
+    <div class="box tmpl"><span class="bt">MST exchange</span>
+    <p>Add e (min across a cut) to MST T → cycle → the cycle crosses the cut again at e′ → T + e − e′ weighs ≤ w(T) → still an MST.</p></div>
+    <div class="box tmpl"><span class="bt">DFS proofs</span>
+    <ul><li><b>Parentheses:</b> intervals are nested (ancestor/descendant) or disjoint</li>
+    <li><b>White-Path:</b> a white path at u.d ⇒ descendant. Proof: "let x be the first vertex on the path that isn't a descendant"</li>
+    <li><b>Cycle ⇔ back edge:</b> take the first cycle vertex discovered + WPT</li>
+    <li><b>Topological sort:</b> edge (u,v) ⇒ u.f &gt; v.f (2 cases: WPT / no cycle + PT)</li>
+    <li><b>SCC:</b> same SCC ⇒ same tree (WPT in G<sup>T</sup>); same tree ⇒ same SCC (root has max f + WPT + PT)</li></ul></div>
+  </div>
+
+  <h3>Top traps to avoid on the exam</h3>
+  <ol>
+    <li>Writing a DP <i>recurrence</i> when the question asks for the <i>running time</i>, or the reverse. DP_probs asks for both, separately.</li>
+    <li>Forgetting base cases. DP_probs explicitly says "add them."</li>
+    <li>Using the Master Theorem on T(n−1) + n, on unequal splits, or in the lg-factor gap.</li>
+    <li>Calling a function twice instead of storing its result (exponentiation: Θ(lg n) vs Θ(n)).</li>
+    <li>Topological order = <b>decreasing</b> finish time, not increasing discovery time.</li>
+    <li>In the SCC algorithm, forgetting to transpose, or using the wrong vertex order in the second pass.</li>
+    <li>Using Dijkstra with negative edges.</li>
+    <li>4ⁿ ≠ Θ(2ⁿ), and n² lg n ≠ Θ(n²).</li>
+    <li>Matrix chain: the total is O(n³), not O(n) (that's the per-subproblem time).</li>
+    <li>Floyd–Warshall's second term is SP[u,k,k−1] + SP[k,v,k−1].</li>
+  </ol>
+
+  <label class="markdone"><input type="checkbox" data-done="b12"> I've reviewed the cheat sheets</label>
+</section>
+<p style="color:var(--muted);font-size:.85rem;text-align:center;margin-top:2rem">Built from your CS 4349 project files. Topic weights are estimates, not official. Good luck on the final!</p>
+</main>
+</div>
+<script>
+(function(){
+"use strict";
+/* ---------- storage (wrapped: may be unavailable) ---------- */
+var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+           set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+
+/* ---------- graph renderer ---------- */
+var COL={def:'#1f2328',tree:'#1f2328',back:'#d0342c',fwd:'#2563eb',cross:'#8a8f98',mst:'#1a7f37',dim:'#c4c4c4'};
+var SW={def:1.8,tree:3,back:2.2,fwd:2.2,cross:2,mst:4,dim:1.5};
+var DASH={back:'7 4',fwd:'7 4',cross:'2 4'};
+var uid=0;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(el,s){
+  uid++; var r=s.r||18, W=s.w, H=s.h, N=s.n, out=[];
+  out.push('<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img">');
+  out.push('<defs>');
+  Object.keys(COL).forEach(function(k){
+    out.push('<marker id="m'+uid+k+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="'+(k==='tree'||k==='mst'?5:7)+'" markerHeight="'+(k==='tree'||k==='mst'?5:7)+'" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+COL[k]+'"/></marker>');
+  });
+  out.push('</defs>');
+  var has={}; (s.e||[]).forEach(function(e){has[e[0]+'>'+e[1]]=1;});
+  (s.e||[]).forEach(function(e){
+    var u=e[0],v=e[1],lbl=e[2],cls=e[3]||'def',bend=e[4],tt=(e[5]==null?0.5:e[5]),side=e[6]||1;
+    var p1=N[u],p2=N[v]; if(!p1||!p2) return;
+    if(bend==null) bend=(s.dir&&has[v+'>'+u])?16:0;
+    var dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.sqrt(dx*dx+dy*dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux;
+    var rv=(s.rr&&s.rr[v])||r, ru=(s.rr&&s.rr[u])||r;
+    var col=COL[cls]||COL.def, sw=SW[cls]||1.8, dash=DASH[cls]?' stroke-dasharray="'+DASH[cls]+'"':'';
+    var mk=s.dir?' marker-end="url(#m'+uid+cls+')"':'';
+    var d,lx,ly;
+    if(!bend){
+      var sx=p1[0]+ux*ru, sy=p1[1]+uy*ru, ex=p2[0]-ux*(rv+1), ey=p2[1]-uy*(rv+1);
+      d='M'+sx.toFixed(1)+','+sy.toFixed(1)+' L'+ex.toFixed(1)+','+ey.toFixed(1);
+      lx=p1[0]+dx*tt+px*12*side; ly=p1[1]+dy*tt+py*12*side;
+    } else {
+      var cx=(p1[0]+p2[0])/2+px*bend*2, cy=(p1[1]+p2[1])/2+py*bend*2;
+      var a1x=cx-p1[0],a1y=cy-p1[1],a1=Math.sqrt(a1x*a1x+a1y*a1y)||1;
+      var a2x=cx-p2[0],a2y=cy-p2[1],a2=Math.sqrt(a2x*a2x+a2y*a2y)||1;
+      var sx2=p1[0]+a1x/a1*ru, sy2=p1[1]+a1y/a1*ru, ex2=p2[0]+a2x/a2*(rv+1), ey2=p2[1]+a2y/a2*(rv+1);
+      d='M'+sx2.toFixed(1)+','+sy2.toFixed(1)+' Q'+cx.toFixed(1)+','+cy.toFixed(1)+' '+ex2.toFixed(1)+','+ey2.toFixed(1);
+      var t=tt, bx=(1-t)*(1-t)*sx2+2*(1-t)*t*cx+t*t*ex2, by=(1-t)*(1-t)*sy2+2*(1-t)*t*cy+t*t*ey2;
+      var sg=bend>0?1:-1; lx=bx+px*11*sg; ly=by+py*11*sg;
+    }
+    out.push('<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'"'+dash+mk+' stroke-linecap="round"/>');
+    if(lbl!=null&&lbl!=='') out.push('<text x="'+lx.toFixed(1)+'" y="'+(ly+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+(cls==='dim'?'#9aa0a6':(cls==='def'||cls==='tree'?'#0f6e6e':col))+'" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">'+esc(lbl)+'</text>');
+  });
+  Object.keys(N).forEach(function(k){
+    var p=N[k], fill=p[2]||'#fff', rr=(s.rr&&s.rr[k])||r, nm=(s.nm&&s.nm[k])||k;
+    out.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+rr+'" fill="'+fill+'" stroke="#1f2328" stroke-width="2"/>');
+    out.push('<text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="'+(nm.length>2?12:14)+'" font-weight="700" fill="#1f2328">'+esc(nm)+'</text>');
+    if(s.lab&&s.lab[k]!=null){
+      var o=(s.lo&&s.lo[k])||[0,rr+16];
+      out.push('<text x="'+(p[0]+o[0])+'" y="'+(p[1]+o[1]+4)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">'+esc(s.lab[k])+'</text>');
+    }
+  });
+  out.push('</svg>');
+  el.innerHTML=out.join('');
+}
+function cloneSpec(base,over){var o={};for(var k in base)o[k]=base[k];for(var j in over)o[j]=over[j];return o;}
+var UP=[0,-31], DN=[0,33];
+var G={};
+/* MST */
+G.mst1={w:520,h:280,n:{A:[60,140],B:[190,60],C:[190,220],D:[330,140],E:[460,220],F:[460,60]},
+  e:[['A','B',4],['A','C',3],['B','C',1],['B','D',2],['C','D',4],['C','E',6],['D','E',2],['D','F',5],['E','F',3]]};
+G.mst1sol=cloneSpec(G.mst1,{e:[['A','B',4,'dim'],['A','C',3,'mst'],['B','C',1,'mst'],['B','D',2,'mst'],['C','D',4,'dim'],['C','E',6,'dim'],['D','E',2,'mst'],['D','F',5,'dim'],['E','F',3,'mst']]});
+G.mst6={w:420,h:270,n:{A:[60,60],B:[210,60],C:[360,60],D:[60,210],E:[210,210],F:[360,210]},
+  e:[['A','B',2],['A','D',6],['B','C',3],['B','D',8,null,null,0.35],['B','E',5],['C','E',7,null,null,0.35],['D','E',9],['C','F',4],['E','F',1]]};
+/* shortest paths */
+var dijN={s:[60,150],t:[210,60],x:[380,60],y:[210,240],z:[380,240]};
+G.dij1={dir:true,w:450,h:300,n:dijN,e:[['s','t',10],['s','y',5],['t','x',1],['t','y',2],['y','t',3],['y','x',9,null,null,0.68],['y','z',2],['x','z',4],['z','x',6],['z','s',7]]};
+G.dij1sol={dir:true,w:450,h:300,n:dijN,lab:{s:'0',t:'8',x:'9',y:'5',z:'7'},lo:{s:[-32,0],t:UP,x:UP,y:DN,z:DN},
+  e:[['s','t',10,'dim'],['s','y',5,'tree'],['t','x',1,'tree'],['t','y',2,'dim'],['y','t',3,'tree'],['y','x',9,'dim',null,0.68],['y','z',2,'tree'],['x','z',4,'dim'],['z','x',6,'dim'],['z','s',7,'dim']]};
+G.dijFail={dir:true,w:440,h:220,n:{s:[60,110],a:[220,40],b:[220,180],c:[380,40]},e:[['s','a',2],['s','b',4],['b','a','−3'],['a','c',1]]};
+G.bf1={dir:true,w:450,h:300,n:dijN,e:[['s','t',6],['s','y',7],['t','x',5],['x','t','−2'],['t','y',8],['t','z','−4',null,null,0.28],['y','x','−3',null,null,0.72],['y','z',9],['z','s',2],['z','x',7]]};
+G.fw1={dir:true,w:400,h:300,n:{'1':[80,60],'2':[320,60],'3':[320,240],'4':[80,240]},
+  e:[['1','2',3],['2','1',8],['1','4',7],['4','1',2],['2','3',2],['3','1',5,null,null,0.4],['3','4',1]]};
+G.dij5={dir:true,w:540,h:280,n:{A:[60,140],B:[200,50],C:[200,230],D:[340,140],E:[480,140]},
+  e:[['A','B',4],['A','C',1],['C','B',2],['B','D',1],['C','D',5],['D','E',3],['C','E',8,null,30]]};
+G.bf2={dir:true,w:530,h:280,n:{S:[60,140],A:[200,50],B:[200,230],C:[340,140],D:[470,140]},
+  e:[['S','A',4],['S','B',2],['B','A','−1'],['A','C',2],['B','C',5],['C','D',1]]};
+G.fw3={dir:true,w:400,h:290,n:{'1':[80,70],'2':[320,70],'3':[200,230]},e:[['1','2',4],['2','3','−2'],['1','3',3],['3','1',1]]};
+/* DFS */
+var d1N={A:[80,80],B:[220,80],C:[150,200],D:[330,200],E:[460,200],F:[395,80]};
+G.dfs1plain={dir:true,w:540,h:270,n:d1N,e:[['A','B'],['A','C'],['B','C'],['C','A'],['D','C'],['D','E'],['E','F'],['F','D']]};
+G.dfs1={dir:true,w:540,h:270,n:d1N,lab:{A:'1/6',B:'2/5',C:'3/4',D:'7/12',E:'8/11',F:'9/10'},lo:{A:UP,B:UP,F:UP,C:DN,D:DN,E:DN},
+  e:[['A','B','','tree'],['A','C','','fwd'],['B','C','','tree'],['C','A','','back'],['D','C','','cross'],['D','E','','tree'],['E','F','','tree'],['F','D','','back']]};
+var S1='#fde2c7',S2='#d6e6fb',S3='#dcf0d5';
+G.sccT={dir:true,w:540,h:270,n:{A:[80,80,S1],B:[220,80,S1],C:[150,200,S1],D:[330,200,S2],E:[460,200,S2],F:[395,80,S2]},
+  lab:{A:'f=6',B:'f=5',C:'f=4',D:'f=12',E:'f=11',F:'f=10'},lo:{A:UP,B:UP,F:UP,C:DN,D:DN,E:DN},
+  e:[['B','A'],['C','A'],['C','B'],['A','C'],['C','D'],['E','D'],['F','E'],['D','F']]};
+G.sccDag={dir:true,w:480,h:150,r:34,n:{ABC:[110,75,S1],DEF:[370,75,S2]},nm:{ABC:'A,B,C',DEF:'D,E,F'},e:[['DEF','ABC']]};
+G.topo1={dir:true,w:540,h:270,n:{a:[70,75],f:[70,200],b:[210,75],c:[210,200],d:[350,135],e:[480,135]},
+  lab:{a:'1/10',b:'2/7',d:'3/6',e:'4/5',c:'8/9',f:'11/12'},lo:{a:UP,b:UP,d:UP,e:UP,c:DN,f:DN},
+  e:[['a','b'],['a','c'],['b','d'],['c','d'],['d','e'],['f','c']]};
+var tl=function(i){return [55+90*i,105];};
+G.topo1line={dir:true,w:560,h:190,n:{f:tl(0),a:tl(1),c:tl(2),b:tl(3),d:tl(4),e:tl(5)},
+  e:[['f','c','','def',-30],['a','c'],['a','b','','def',30],['b','d'],['c','d','','def',-30],['d','e']]};
+var d2N={a:[70,70],b:[210,70],c:[120,210],d:[270,210],e:[400,140],f:[530,70],g:[530,210]};
+G.dfs2={dir:true,w:590,h:280,n:d2N,e:[['a','b'],['a','e',null,'def',18],['b','c'],['b','d'],['c','a'],['d','c'],['e','d'],['e','f'],['f','g'],['g','e']]};
+G.dfs2sol={dir:true,w:590,h:280,n:d2N,lab:{a:'1/14',b:'2/7',c:'3/4',d:'5/6',e:'8/13',f:'9/12',g:'10/11'},lo:{a:UP,b:UP,f:UP,c:DN,d:DN,g:DN,e:DN},
+  e:[['a','b','','tree'],['a','e','','tree',18],['b','c','','tree'],['b','d','','tree'],['c','a','','back'],['d','c','','cross'],['e','d','','cross'],['e','f','','tree'],['f','g','','tree'],['g','e','','back']]};
+G.scc7={dir:true,w:580,h:260,n:{'1':[60,70],'2':[190,70],'3':[125,200],'4':[320,70],'5':[450,70],'6':[385,200],'7':[520,200]},
+  e:[['1','2'],['2','3'],['3','1'],['2','4'],['4','5'],['5','6'],['6','4'],['6','7']]};
+G.topo4={dir:true,w:540,h:300,n:{u:[60,60],t:[60,200],v:[200,60],w:[200,200],x:[340,130],y:[340,255],z:[480,190]},
+  e:[['t','w'],['u','v'],['u','w'],['v','x'],['w','x'],['w','y'],['x','z'],['y','z']]};
+/* DAG paths */
+var dl=function(i){return [50+90*i,120];};
+var dagN={r:dl(0),s:dl(1),a:dl(2),b:dl(3),c:dl(4),t:dl(5)};
+var dagE=function(cl){return [['r','s',4,cl.rs],['s','a',2,cl.sa],['s','b',6,cl.sb,-38],['a','b',3,cl.ab],['a','c',7,cl.ac,38],['b','c',1,cl.bc],['b','t',5,cl.bt,-38],['c','t','−2',cl.ct]];};
+var dagLo={r:[0,-30],s:[0,-30],b:[0,-30],t:[0,-30],a:[0,34],c:[0,34]};
+G.dagW={dir:true,w:550,h:230,n:dagN,e:dagE({})};
+G.dagWshort={dir:true,w:550,h:230,n:dagN,lab:{r:'∞',s:'0',a:'2',b:'5',c:'6',t:'4'},lo:dagLo,
+  e:dagE({rs:'dim',sa:'tree',sb:'dim',ab:'tree',ac:'dim',bc:'tree',bt:'dim',ct:'tree'})};
+G.dagWlong={dir:true,w:550,h:230,n:dagN,lab:{r:'−∞',s:'0',a:'2',b:'6',c:'9',t:'11'},lo:dagLo,
+  e:dagE({rs:'dim',sa:'tree',sb:'tree',ab:'dim',ac:'tree',bc:'dim',bt:'tree',ct:'dim'})};
+/* mock */
+var d8N={p:[70,80],q:[200,80],r:[135,210],s:[460,80],t:[330,210],u:[460,210]};
+G.dfs8={dir:true,w:530,h:270,n:d8N,e:[['p','q'],['q','r'],['r','p'],['q','s'],['r','t'],['s','t'],['t','u'],['u','s']]};
+G.dfs8sol={dir:true,w:530,h:270,n:d8N,lab:{p:'1/12',q:'2/11',r:'3/10',t:'4/9',u:'5/8',s:'6/7'},lo:{p:UP,q:UP,s:UP,r:DN,t:DN,u:DN},
+  e:[['p','q','','tree'],['q','r','','tree'],['r','p','','back'],['q','s','','fwd'],['r','t','','tree'],['s','t','','back'],['t','u','','tree'],['u','s','','tree']]};
+
+document.querySelectorAll('[data-graph]').forEach(function(el){
+  var s=G[el.getAttribute('data-graph')];
+  if(s) render(el,s); else el.textContent='[missing graph '+el.getAttribute('data-graph')+']';
+});
+
+/* ---------- learning checks ---------- */
+var answered=0, correct=0, total=document.querySelectorAll('.mcq').length;
+function upd(){var t=document.getElementById('scoreTxt'); if(t) t.textContent=correct+' / '+answered+' correct · '+(total-answered)+' left';}
+document.querySelectorAll('.mcq').forEach(function(q){
+  var ans='abcdefgh'.indexOf(q.getAttribute('data-a'));
+  var lis=q.querySelectorAll('ol > li');
+  var btn=document.createElement('button'); btn.type='button'; btn.className='retry'; btn.textContent='Try again';
+  q.appendChild(btn);
+  lis.forEach(function(li,i){
+    li.setAttribute('tabindex','0');
+    var pick=function(){
+      if(q.classList.contains('done')) return;
+      q.classList.add('done'); answered++;
+      if(i===ans){correct++; li.classList.add('right');}
+      else {li.classList.add('wrong'); if(lis[ans]) lis[ans].classList.add('right');}
+      q.dataset.got=(i===ans)?'1':'0'; upd();
+    };
+    li.addEventListener('click',pick);
+    li.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();}});
+  });
+  btn.addEventListener('click',function(){
+    if(!q.classList.contains('done')) return;
+    answered--; if(q.dataset.got==='1') correct--;
+    q.classList.remove('done'); lis.forEach(function(li){li.classList.remove('right','wrong');}); upd();
+  });
+});
+upd();
+var rq=document.getElementById('resetQuiz');
+if(rq) rq.addEventListener('click',function(){document.querySelectorAll('.mcq.done .retry').forEach(function(b){b.click();});});
+
+/* ---------- block progress ---------- */
+function syncNav(id,on){var a=document.querySelector('nav.side a[href="#'+id+'"]'); if(a) a.classList.toggle('done',on);}
+document.querySelectorAll('input[data-done]').forEach(function(cb){
+  var id=cb.getAttribute('data-done'), k='cs4349-done-'+id;
+  if(store.get(k)==='1'){cb.checked=true; syncNav(id,true);}
+  cb.addEventListener('change',function(){store.set(k,cb.checked?'1':'0'); syncNav(id,cb.checked);});
+});
+
+/* ---------- open/close all solutions ---------- */
+var sb=document.querySelector('nav.side .score');
+if(sb){var b=document.createElement('button'); b.type='button'; b.textContent='Open all solutions'; var open=false;
+  b.addEventListener('click',function(){open=!open; document.querySelectorAll('details.sol').forEach(function(d){d.open=open;}); b.textContent=open?'Close all solutions':'Open all solutions';});
+  sb.appendChild(document.createTextNode(' ')); sb.appendChild(b);}
+})();
+</script>
+</body>
+</html>
